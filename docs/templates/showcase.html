@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Showcase Template</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #b4861e;
+      --accent-soft: rgba(180, 134, 30, 0.12);
+      --border: rgba(17, 24, 39, 0.08);
+      --frame-bg: #181a1f;
+      --frame-border: #2a2e37;
+      --shadow: 0 24px 60px rgba(17, 24, 39, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      width: 1600px;
+      height: 900px;
+      padding: 64px 72px;
+      display: grid;
+      grid-template-columns: 540px 1fr;
+      align-items: center;
+      gap: 56px;
+      background: var(--bg);
+    }
+
+    .canvas.layout-feature {
+      grid-template-columns: 600px 1fr;
+      gap: 56px;
+    }
+
+    .canvas.layout-hero-hybrid {
+      grid-template-columns: 500px 1fr;
+      gap: 48px;
+    }
+
+    .copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 56px;
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 24px;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 500px;
+    }
+
+    .stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    /* Plain phone frame without brand logo */
+    .phone-frame {
+      height: 750px;
+      aspect-ratio: 9 / 20;
+      padding: 12px;
+      border-radius: 38px;
+      background: var(--frame-bg);
+      border: 2px solid var(--frame-border);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #0f1216;
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Plain laptop frame without brand logo (reusable for web repos) */
+    .laptop-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 860px;
+    }
+
+    .laptop-lid {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      padding: 14px;
+      border-radius: 20px 20px 8px 8px;
+      background: var(--frame-bg);
+      border: 2px solid var(--frame-border);
+      box-shadow: var(--shadow);
+    }
+
+    .laptop-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f1216;
+    }
+
+    .laptop-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .phone-frame.in-hybrid {
+      height: 540px;
+      padding: 10px;
+      border-radius: 30px;
+    }
+
+    .phone-frame.in-hybrid .phone-screen {
+      border-radius: 22px;
+    }
+
+    .laptop-wrap.in-hybrid {
+      max-width: 620px;
+    }
+
+    .stage.in-hybrid {
+      gap: 28px;
+    }
+    .laptop-base {
+      width: 108%;
+      height: 14px;
+      border-radius: 0 0 12px 12px;
+      background: #2b303a;
+      border-top: 1px solid #3c424f;
+    }
+  </style>
+</head>
+<body>
+  <main id="canvas" class="canvas">
+    <section class="copy">
+      <span id="tag" class="tag"></span>
+      <h1 id="title"></h1>
+      <p id="subtitle" class="subtitle"></p>
+    </section>
+    <section id="stage" class="stage"></section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const title = params.get("title") || "";
+    const subtitle = params.get("subtitle") || "";
+    const tag = params.get("tag") || "";
+    const layout = params.get("layout") || "hero-android";
+    const accent = params.get("accent") || "#b4861e";
+    const accentSoft = params.get("accentSoft") || "rgba(180, 134, 30, 0.12)";
+    const screens = (params.get("screens") || "").split(",").filter(Boolean);
+
+    document.documentElement.style.setProperty("--accent", accent);
+    document.documentElement.style.setProperty("--accent-soft", accentSoft);
+
+    const canvas = document.getElementById("canvas");
+    const stage = document.getElementById("stage");
+    const isHybrid = layout === "hero-hybrid";
+    if (layout === "feature") {
+      canvas.classList.add("layout-feature");
+    } else if (isHybrid) {
+      canvas.classList.add("layout-hero-hybrid");
+      stage.classList.add("in-hybrid");
+    }
+
+    document.getElementById("tag").textContent = tag;
+    document.getElementById("title").textContent = title;
+    document.getElementById("subtitle").textContent = subtitle;
+
+    screens.forEach((src) => {
+      if (src.startsWith("laptop:")) {
+        const wrap = document.createElement("div");
+        wrap.className = isHybrid ? "laptop-wrap in-hybrid" : "laptop-wrap";
+        const lid = document.createElement("div");
+        lid.className = "laptop-lid";
+        const screen = document.createElement("div");
+        screen.className = "laptop-screen";
+        const img = document.createElement("img");
+        img.src = src.slice("laptop:".length);
+        screen.appendChild(img);
+        lid.appendChild(screen);
+        const base = document.createElement("div");
+        base.className = "laptop-base";
+        wrap.appendChild(lid);
+        wrap.appendChild(base);
+        stage.appendChild(wrap);
+      } else {
+        const frame = document.createElement("div");
+        frame.className = isHybrid ? "phone-frame in-hybrid" : "phone-frame";
+        const screen = document.createElement("div");
+        screen.className = "phone-screen";
+        const img = document.createElement("img");
+        img.src = src;
+        screen.appendChild(img);
+        frame.appendChild(screen);
+        stage.appendChild(frame);
+      }
+    });
+  </script>
+</body>
+</html>
