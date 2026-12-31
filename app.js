@@ -11,15 +11,15 @@
   var APP_NAME = 'Aset BMN';
   var DEFAULT_INSTANSI = 'Inventaris Transfer Masuk BMN';
   var DEFAULT_BRAND_SUBTITLE = 'Inventaris Transfer Masuk BMN';
-  var LS_INSTANSI = 'bmn_kn_ambon_instansi_v1';
-  var LS_API_URL = 'bmn_kn_ambon_api_url';
-  var SS_SESSION = 'bmn_kn_ambon_session';
-  var LS_DEMO_DB = 'bmn_kn_ambon_demo_v2';
-  var LS_ADD_FORM_DRAFT = 'bmn_kn_ambon_add_form_draft_v1';
-  var LS_REPLY_FORM_DRAFTS = 'bmn_kn_ambon_reply_form_drafts_v1';
-  var LS_KIRIM_FORM_DRAFTS = 'bmn_kn_ambon_kirim_form_drafts_v1';
-  var LS_SORT_BMN = 'bmn_kn_ambon_sort_bmn_v1';
-  var LS_SORT_ARSIP = 'bmn_kn_ambon_sort_arsip_v1';
+  var LS_INSTANSI = 'aset_bmn_instansi_v1';
+  var LS_API_URL = 'aset_bmn_api_url';
+  var SS_SESSION = 'aset_bmn_session';
+  var LS_DEMO_DB = 'aset_bmn_demo_v1';
+  var LS_ADD_FORM_DRAFT = 'aset_bmn_add_form_draft_v1';
+  var LS_REPLY_FORM_DRAFTS = 'aset_bmn_reply_form_drafts_v1';
+  var LS_KIRIM_FORM_DRAFTS = 'aset_bmn_kirim_form_drafts_v1';
+  var LS_SORT_BMN = 'aset_bmn_sort_bmn_v1';
+  var LS_SORT_ARSIP = 'aset_bmn_sort_arsip_v1';
   var SESSION_TTL_MS = 24 * 60 * 60 * 1000;
   var SESSION_TOUCH_MS = 10 * 60 * 1000;
   var DEFAULT_SORT = 'tanggal_masuk_desc';
@@ -801,15 +801,15 @@
 
     var bidang = [
       {
-        Kode: 'PEMB', NamaBidang: 'Pembinaan', Aktif: true,
-        NamaKasi: 'Dr. Hadi Sucipto, S.H., M.H.',
-        NipKasi: '19810929 200604 1 006', NrpKasi: '87687696', PangkatKasi: 'Pembina Utama Muda'
+        Kode: 'UMUM', NamaBidang: 'Bagian Umum & Perlengkapan', Aktif: true,
+        NamaKasi: 'Budi Santoso, S.E.',
+        NipKasi: '19900101 201503 1 001', NrpKasi: '100001', PangkatKasi: 'Penata Muda'
       },
-      { Kode: 'INTL', NamaBidang: 'Intelijen', Aktif: true },
-      { Kode: 'PIDUM', NamaBidang: 'Pidana Umum', Aktif: true },
-      { Kode: 'PIDSUS', NamaBidang: 'Pidana Khusus', Aktif: true },
-      { Kode: 'DATUN', NamaBidang: 'Perdata dan Tata Usaha Negara', Aktif: true },
-      { Kode: 'PAPBB', NamaBidang: 'Pengelolaan Barang Bukti dan Barang Rampasan', Aktif: true }
+      { Kode: 'KEU', NamaBidang: 'Bagian Keuangan', Aktif: true },
+      { Kode: 'SDM', NamaBidang: 'Bagian Sumber Daya Manusia', Aktif: true },
+      { Kode: 'TI', NamaBidang: 'Bagian Teknologi Informasi', Aktif: true },
+      { Kode: 'OPS', NamaBidang: 'Bagian Operasional', Aktif: true },
+      { Kode: 'ARSIP', NamaBidang: 'Bagian Kearsipan & Aset', Aktif: true }
     ];
 
     var users = [
@@ -818,18 +818,18 @@
     ];
 
     var seeds = [
-      { nama: 'Laptop Lenovo ThinkPad T14 Gen 4', jumlah: 2, satuan: 'Unit', bidang: 'INTL', masuk: 2, status: 'Menunggu', surat: 'B-1042/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#292722', c2: '#514a35' },
-      { nama: 'Epson Printer M15140 A3 Monochrome Wi-Fi Duplex All-In-One', jumlah: 3, satuan: 'Unit', bidang: 'PIDUM', masuk: 4, status: 'Menunggu', surat: 'B-1018/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#1e3a8a', c2: '#2563eb' },
-      { nama: 'Kursi Kerja Ergonomis Mesh', jumlah: 12, satuan: 'Unit', bidang: 'PEMB', masuk: 6, status: 'Terkirim', kirim: 3, surat: 'B-0995/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#78350f', c2: '#b45309' },
-      { nama: 'Lemari Arsip Besi 4 Pintu', jumlah: 4, satuan: 'Unit', bidang: 'DATUN', masuk: 9, status: 'Terkirim', kirim: 5, surat: 'B-0977/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#334155', c2: '#64748b' },
-      { nama: 'Meja Rapat Kayu Jati 12 Seater', jumlah: 1, satuan: 'Unit', bidang: 'PIDSUS', masuk: 12, status: 'Menunggu', surat: 'B-0950/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#7c2d12', c2: '#c2410c' },
-      { nama: 'AC Split 2 PK Daikin Inverter', jumlah: 5, satuan: 'Unit', bidang: 'PAPBB', masuk: 15, status: 'Terkirim', kirim: 10, surat: 'B-0931/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#0e7490', c2: '#06b6d4' },
-      { nama: 'Proyektor Epson EB-X51', jumlah: 2, satuan: 'Unit', bidang: 'PAPBB', masuk: 18, status: 'Terkirim', kirim: 14, surat: 'B-0908/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#4c1d95', c2: '#7c3aed' },
-      { nama: 'Scanner Fujitsu fi-8170', jumlah: 1, satuan: 'Unit', bidang: 'PIDUM', masuk: 22, status: 'Menunggu', surat: 'B-0887/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#292722', c2: '#716849' },
-      { nama: 'Lemari Brankas Tahan Api 2 Pintu', jumlah: 2, satuan: 'Unit', bidang: 'PAPBB', masuk: 27, status: 'Menunggu', surat: 'B-0852/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#374151', c2: '#6b7280' },
-      { nama: 'UPS APC Smart 1500VA', jumlah: 6, satuan: 'Unit', bidang: 'INTL', masuk: 33, status: 'Terkirim', kirim: 29, surat: 'B-0811/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#155e75', c2: '#0284c7' },
-      { nama: 'CPU Desktop Dell OptiPlex 7010', jumlah: 8, satuan: 'Unit', bidang: 'PEMB', masuk: 41, status: 'Terkirim', kirim: 36, surat: 'B-0764/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#1f2937', c2: '#4b5563' },
-      { nama: 'Whiteboard Kaca Interaktif 86 inci', jumlah: 1, satuan: 'Unit', bidang: 'DATUN', masuk: 55, status: 'Menunggu', surat: 'B-0702/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#065f46', c2: '#10b981' }
+      { nama: 'Laptop Lenovo ThinkPad T14 Gen 4', jumlah: 2, satuan: 'Unit', bidang: 'TI', masuk: 2, status: 'Menunggu', surat: 'B-1042/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#292722', c2: '#514a35' },
+      { nama: 'Epson Printer M15140 A3 Monochrome Wi-Fi Duplex All-In-One', jumlah: 3, satuan: 'Unit', bidang: 'SDM', masuk: 4, status: 'Menunggu', surat: 'B-1018/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#1e3a8a', c2: '#2563eb' },
+      { nama: 'Kursi Kerja Ergonomis Mesh', jumlah: 12, satuan: 'Unit', bidang: 'UMUM', masuk: 6, status: 'Terkirim', kirim: 3, surat: 'B-0995/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#78350f', c2: '#b45309' },
+      { nama: 'Lemari Arsip Besi 4 Pintu', jumlah: 4, satuan: 'Unit', bidang: 'OPS', masuk: 9, status: 'Terkirim', kirim: 5, surat: 'B-0977/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#334155', c2: '#64748b' },
+      { nama: 'Meja Rapat Kayu Jati 12 Seater', jumlah: 1, satuan: 'Unit', bidang: 'KEU', masuk: 12, status: 'Menunggu', surat: 'B-0950/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#7c2d12', c2: '#c2410c' },
+      { nama: 'AC Split 2 PK Daikin Inverter', jumlah: 5, satuan: 'Unit', bidang: 'ARSIP', masuk: 15, status: 'Terkirim', kirim: 10, surat: 'B-0931/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#0e7490', c2: '#06b6d4' },
+      { nama: 'Proyektor Epson EB-X51', jumlah: 2, satuan: 'Unit', bidang: 'ARSIP', masuk: 18, status: 'Terkirim', kirim: 14, surat: 'B-0908/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#4c1d95', c2: '#7c3aed' },
+      { nama: 'Scanner Fujitsu fi-8170', jumlah: 1, satuan: 'Unit', bidang: 'SDM', masuk: 22, status: 'Menunggu', surat: 'B-0887/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#292722', c2: '#716849' },
+      { nama: 'Lemari Brankas Tahan Api 2 Pintu', jumlah: 2, satuan: 'Unit', bidang: 'KEU', masuk: 27, status: 'Menunggu', surat: 'B-0852/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#374151', c2: '#6b7280' },
+      { nama: 'UPS APC Smart 1500VA', jumlah: 6, satuan: 'Unit', bidang: 'TI', masuk: 33, status: 'Terkirim', kirim: 29, surat: 'B-0811/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#155e75', c2: '#0284c7' },
+      { nama: 'CPU Desktop Dell OptiPlex 7010', jumlah: 8, satuan: 'Unit', bidang: 'UMUM', masuk: 41, status: 'Terkirim', kirim: 36, surat: 'B-0764/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#1f2937', c2: '#4b5563' },
+      { nama: 'Whiteboard Kaca Interaktif 86 inci', jumlah: 1, satuan: 'Unit', bidang: 'OPS', masuk: 55, status: 'Menunggu', surat: 'B-0702/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#065f46', c2: '#10b981' }
     ];
 
     var items = seeds.map(function (s, idx) {
@@ -868,7 +868,7 @@
         var sentAt = stampAgo(s.kirim, 14);
         item.TanggalBAST = tglBast;
         item.NomorBAST = 'BA-' + pad2(40 + idx) + '/KP.01/2026';
-        item.PenerimaBidang = 'Kepala Sub Bagian ' + bidang.filter(function (b) { return b.Kode === s.bidang; })[0].NamaBidang;
+        item.PenerimaBidang = 'Koordinator ' + bidang.filter(function (b) { return b.Kode === s.bidang; })[0].NamaBidang;
         item.CatatanSerahTerima = 'Diserahkan dalam kondisi baik dan lengkap.';
         item.SuratBASTUrl = demoDocDataUrl('Berita Acara Serah Terima', 'Nomor: BA-' + pad2(40 + idx) + '/KP.01/2026 · ' + s.nama);
         item.SuratBASTId = 'demo-bast-' + pad2(idx + 1);
@@ -896,7 +896,7 @@
         FILE_SHARING_MODE: 'ANYONE_WITH_LINK', NAMA_INSTANSI: DEFAULT_BRAND_SUBTITLE,
         KAJARI_NAMA: '', KAJARI_NIP: '', KAJARI_PANGKAT: '',
         INSTANSI_PENGIRIM_LIST: JSON.stringify(DEFAULT_SENDER_INSTITUTIONS),
-        PIHAK_PERTAMA_BIDANG: 'PEMB',
+        PIHAK_PERTAMA_BIDANG: 'UMUM',
         SEED_DATE: today
       },
       version: 1
@@ -937,27 +937,27 @@
           });
           var migrateDemoPihakPertama = !db.settings.PIHAK_PERTAMA_BIDANG;
           if (migrateDemoPihakPertama) {
-            db.settings.PIHAK_PERTAMA_BIDANG = 'PEMB';
+            db.settings.PIHAK_PERTAMA_BIDANG = 'UMUM';
             changed = true;
           }
           var demoPihakPertamaField = db.bidang.filter(function (b) {
-            return String(b.Kode || '').toUpperCase() === 'PEMB';
+            return String(b.Kode || '').toUpperCase() === 'UMUM';
           })[0];
           if (migrateDemoPihakPertama && demoPihakPertamaField) {
             if (!demoPihakPertamaField.NamaKasi) {
-              demoPihakPertamaField.NamaKasi = db.settings.PIHAK_PERTAMA_NAMA || 'Dr. Hadi Sucipto, S.H., M.H.';
+              demoPihakPertamaField.NamaKasi = db.settings.PIHAK_PERTAMA_NAMA || 'Budi Santoso, S.E.';
               changed = true;
             }
             if (!demoPihakPertamaField.NipKasi) {
-              demoPihakPertamaField.NipKasi = db.settings.PIHAK_PERTAMA_NIP || '19810929 200604 1 006';
+              demoPihakPertamaField.NipKasi = db.settings.PIHAK_PERTAMA_NIP || '19900101 201503 1 001';
               changed = true;
             }
             if (!demoPihakPertamaField.NrpKasi) {
-              demoPihakPertamaField.NrpKasi = db.settings.PIHAK_PERTAMA_NRP || '87687696';
+              demoPihakPertamaField.NrpKasi = db.settings.PIHAK_PERTAMA_NRP || '100001';
               changed = true;
             }
             if (!demoPihakPertamaField.PangkatKasi) {
-              demoPihakPertamaField.PangkatKasi = 'Jaksa Madya';
+              demoPihakPertamaField.PangkatKasi = 'Penata Muda';
               changed = true;
             }
           }
@@ -968,7 +968,6 @@
     } catch (e) { /* abaikan, buat ulang */ }
     var fresh = createDemoDb();
     saveDemoDb(fresh);
-    try { localStorage.removeItem('bmn_kn_ambon_demo_v1'); } catch (e) { /* abaikan */ }
     return fresh;
   }
   function saveDemoDb(db) {
@@ -2413,12 +2412,12 @@
     gradient.addColorStop(0, '#514a35');
     gradient.addColorStop(1, '#292722');
     var chartStyleByKode = {
-      PEMB: { label: 'BIN', color: '#F2C94C', hover: '#E4B63C' },
-      INTL: { label: 'INTEL', color: '#2E8B57', hover: '#247447' },
-      PIDUM: { label: 'PIDUM', color: '#D93636', hover: '#B92D2D' },
-      PIDSUS: { label: 'PIDSUS', color: '#B03060', hover: '#92264F' },
-      DATUN: { label: 'DATUN', color: '#D9A900', hover: '#B98F00' },
-      PAPBB: { label: 'PAPBB', color: '#B8860B', hover: '#966D09' }
+      UMUM: { label: 'UMUM', color: '#F2C94C', hover: '#E4B63C' },
+      KEU: { label: 'KEU', color: '#2E8B57', hover: '#247447' },
+      SDM: { label: 'SDM', color: '#D93636', hover: '#B92D2D' },
+      TI: { label: 'TI', color: '#2563EB', hover: '#1D4ED8' },
+      OPS: { label: 'OPS', color: '#D9A900', hover: '#B98F00' },
+      ARSIP: { label: 'ARSIP', color: '#7C3AED', hover: '#6D28D9' }
     };
     state.chart = new Chart(ctx, {
       type: 'bar',

@@ -96,7 +96,7 @@ flowchart LR
 
 ## Fitur Tambahan & Keamanan
 
-- **Beranda & Analitik:** Menampilkan sapaan pengguna, 4 kartu statistik utama (*Jenis BMN*, *Total Unit*, *Menunggu*, *Terkirim*), grafik batang **Chart.js** distribusi unit per bidang (**BIN**, **INTEL**, **PIDUM**, **PIDSUS**, **DATUN**, **PAPBB**), dan 6 aktivitas terbaru.
+- **Beranda & Analitik:** Menampilkan sapaan pengguna, 4 kartu statistik utama (*Jenis BMN*, *Total Unit*, *Menunggu*, *Terkirim*), grafik batang **Chart.js** distribusi unit per bidang (**UMUM**, **KEU**, **SDM**, **TI**, **OPS**, **ARSIP**), dan 6 aktivitas terbaru.
 - **Pengaturan Lengkap:**
   - **Admin:** Mengelola *Koneksi Server*, *Subjudul Aplikasi*, *Identitas Pimpinan/Penanda Tangan*, *Pihak Pertama BAST*, *Daftar Instansi Pengirim*, *Akun Pengguna* (Admin/User), *Data Bidang* (termasuk Nama, NIP, NRP, Pangkat Kasi), dan *Log Aktivitas* (200 aktivitas terakhir).
   - **Semua Pengguna:** Mengganti password akun masing-masing.
