@@ -1,12 +1,12 @@
-/* Aset BMN - Service Worker (cache: aset-bmn-v45) */
-const CACHE_NAME = 'aset-bmn-v45';
+/* Aset BMN - Service Worker (cache: aset-bmn-v46) */
+const CACHE_NAME = 'aset-bmn-v46';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=9',
+  './src/css/styles.css?v=9',
   './config.js',
-  './ocr.js?v=9',
-  './app.js?v=44',
+  './src/js/ocr.js?v=9',
+  './src/js/app.js?v=44',
   './manifest.json',
   './assets/banner.jpg?v=28',
   './assets/icon-192.png?v=28',
