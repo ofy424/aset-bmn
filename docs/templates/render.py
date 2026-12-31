@@ -20,6 +20,8 @@ def render_image(
     layout: str = "hero-android",
     accent: str = "#b4861e",
     accent_soft: str = "rgba(180, 134, 30, 0.12)",
+    features: list[str] | None = None,
+    cta: str = "",
     chrome_path: str = DEFAULT_CHROME,
 ) -> None:
     if not Path(chrome_path).is_file():
@@ -42,6 +44,8 @@ def render_image(
             "accent": accent,
             "accentSoft": accent_soft,
             "screens": ",".join(rel_screens),
+            "features": "|".join(features or []),
+            "cta": cta,
         }
     )
     file_url = template_path.resolve().as_uri() + "?" + query
@@ -88,6 +92,8 @@ def main() -> int:
     parser.add_argument("--layout", default="hero-android")
     parser.add_argument("--accent", default="#b4861e")
     parser.add_argument("--accent-soft", default="rgba(180, 134, 30, 0.12)")
+    parser.add_argument("--features", nargs="*", default=[])
+    parser.add_argument("--cta", default="")
     args = parser.parse_args()
 
     template_path = Path(__file__).parent / "showcase.html"
@@ -101,6 +107,8 @@ def main() -> int:
         layout=args.layout,
         accent=args.accent,
         accent_soft=args.accent_soft,
+        features=args.features,
+        cta=args.cta,
     )
     return 0
 
