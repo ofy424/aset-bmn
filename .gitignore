@@ -1,0 +1,24 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.next/
+.wrangler/
+build/
+_site/
+
+# Environment & local CLI configs
+.env
+.env.local
+.env.*.local
+.dev.vars
+.clasprc.json
+**/.clasp.json
+
+# Production & internal files (keep local, do not publish)
+config.js
+AGENTS.md
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

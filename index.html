@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#292722">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="BMN Ambon - Aplikasi Pengelolaan Barang Milik Negara Masuk di Kejaksaan Negeri Ambon.">
+  <title>BMN Ambon - Pengelolaan BMN Masuk</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=27">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=27">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=27">
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#292722', 50: '#f7f5ec', 100: '#ede9d5', 200: '#d6cfb5',
+              600: '#514a35', 700: '#39352a', 800: '#292722', 900: '#191815'
+            },
+            emerald: {
+              50: '#f7f5ec', 100: '#ede9d5', 200: '#d6cfb5', 300: '#b8ae8f',
+              400: '#978966', 500: '#716849', 600: '#534d37', 700: '#3d392b',
+              800: '#2b2922', 900: '#1d1c18', 950: '#12110f'
+            },
+            amber: {
+              50: '#fbf7e8', 100: '#f5edc9', 200: '#eadb9d', 300: '#dcc267',
+              400: '#c9a644', 500: '#b58c20', 600: '#98731a', 700: '#775a17',
+              800: '#614a1a', 900: '#533f1c', 950: '#30230d'
+            },
+            yellow: {
+              50: '#fbf7e8', 100: '#f5edc9', 200: '#eadb9d', 300: '#dcc267',
+              400: '#c9a644', 500: '#b58c20', 600: '#98731a', 700: '#775a17',
+              800: '#614a1a', 900: '#533f1c', 950: '#30230d'
+            },
+            gold: { DEFAULT: '#c9a227', 100: '#f5edc9', 200: '#eadb9d', 500: '#c9a227', 600: '#98731a' }
+          },
+          boxShadow: { soft: '0 10px 30px -12px rgba(41,39,34,.22)' }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-[#f2f6f3] text-slate-900 antialiased">
+
+  <!-- ===================== LOGIN VIEW ===================== -->
+  <div id="loginView" class="hidden min-h-screen w-full bg-gradient-to-br from-[#191815] via-[#292722] to-[#39352a] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-amber-400/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative w-full max-w-5xl grid lg:grid-cols-2 gap-6 items-center">
+      <div class="hidden lg:block text-white p-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wide text-amber-200 mb-5">
+          <i data-lucide="shield-check" class="w-4 h-4"></i> Sistem Informasi Internal
+        </div>
+        <div class="flex items-center gap-3">
+          <img src="assets/icon-192.png?v=27" alt="Logo BMN Ambon" class="w-14 h-14 rounded-2xl shadow-soft shrink-0">
+          <h1 class="text-4xl xl:text-5xl font-extrabold leading-tight tracking-tight">BMN Ambon</h1>
+        </div>
+        <p class="mt-4 text-emerald-50/85 text-lg leading-relaxed max-w-md">Pencatatan BMN transfer masuk yang cepat, rapi, dan terarsip di Kejaksaan Negeri Ambon.</p>
+        <div class="mt-7 grid grid-cols-3 gap-3 max-w-md text-sm">
+          <div class="rounded-2xl bg-white/10 border border-white/10 p-3">
+            <i data-lucide="package-plus" class="w-5 h-5 text-amber-300 mb-2"></i>
+            <p class="font-semibold leading-snug">Catat BMN Masuk</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/10 p-3">
+            <i data-lucide="send" class="w-5 h-5 text-amber-300 mb-2"></i>
+            <p class="font-semibold leading-snug">Serah Terima BAST</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/10 p-3">
+            <i data-lucide="file-text" class="w-5 h-5 text-amber-300 mb-2"></i>
+            <p class="font-semibold leading-snug">Arsip &amp; Laporan</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card w-full p-5 sm:p-7 !rounded-3xl">
+        <div class="rounded-2xl overflow-hidden mb-5 aspect-video bg-emerald-900">
+          <img src="assets/banner.jpg" alt="Banner BMN Ambon" class="w-full h-full object-cover object-center">
+        </div>
+        <div class="flex items-center gap-3 mb-5">
+          <img src="assets/icon-192.png?v=27" alt="Logo BMN Ambon" class="w-11 h-11 rounded-2xl shadow-soft shrink-0">
+          <div class="min-w-0">
+            <h2 class="text-xl font-extrabold tracking-tight text-slate-900">Masuk ke Aplikasi</h2>
+            <p class="text-xs text-slate-500 truncate">BMN Ambon · <span data-brand-subtitle>Inventaris Transfer Masuk BMN di Kejaksaan Negeri Ambon</span></p>
+          </div>
+        </div>
+
+        <form id="loginForm" class="space-y-4" autocomplete="on" novalidate>
+          <div>
+            <label class="label" for="loginUsername">Username</label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+              <input id="loginUsername" type="text" class="field !pl-9" autocomplete="username" autocapitalize="none" placeholder="Masukkan username" required>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="loginPassword">Password</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+              <input id="loginPassword" type="password" class="field !pl-9 !pr-11" autocomplete="current-password" placeholder="Masukkan password" required>
+              <button type="button" id="togglePassword" class="icon-btn absolute right-1 top-1/2 -translate-y-1/2 !w-8 !h-8" aria-label="Tampilkan password" title="Tampilkan / sembunyikan password">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <div id="loginError" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5" role="alert"></div>
+          <button id="btnRetrySession" type="button" class="hidden btn btn-outline w-full !py-3">Coba Pulihkan Sesi</button>
+          <button id="loginSubmitBtn" type="submit" class="btn btn-primary w-full !py-3 text-base">
+            <i data-lucide="log-in" class="w-5 h-5"></i><span>Masuk</span>
+          </button>
+        </form>
+
+        <div id="loginConnRow" class="mt-4 flex items-center justify-between gap-2 text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
+          <span id="loginServerHint" class="truncate">Memeriksa koneksi server...</span>
+          <button type="button" id="btnLoginConn" class="font-bold text-brand whitespace-nowrap hover:underline">Koneksi Server</button>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 space-y-3">
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/80 p-3.5 text-xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-extrabold text-amber-900 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i> Akun Demo Admin (Simulasi)
+              </span>
+              <span class="badge badge-gold">Terisolasi</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] bg-white/90 border border-amber-100 rounded-xl px-2.5 py-2 mb-2">
+              <div><span class="text-slate-500">Username:</span> <code class="font-bold text-slate-900 select-all">admin.demo</code></div>
+              <div><span class="text-slate-500">Password:</span> <code class="font-bold text-slate-900 select-all">123456</code></div>
+            </div>
+            <p class="text-[11px] text-amber-900/80 leading-snug mb-2.5">
+              Disclaimer: Data mode demo bersifat simulasi lokal di browser (<span class="font-mono">localStorage</span>) dan tidak terhubung maupun mengubah database asli.
+            </p>
+            <button type="button" id="btnAutofillDemo" class="btn btn-gold btn-sm w-full !py-2">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Isi Otomatis Akun Demo
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="demoAdminBtn" class="btn btn-soft btn-sm !py-2.5"><i data-lucide="shield" class="w-4 h-4"></i> Demo Admin</button>
+            <button type="button" id="demoUserBtn" class="btn btn-outline btn-sm !py-2.5"><i data-lucide="eye" class="w-4 h-4"></i> Demo User</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== APP SHELL ===================== -->
+  <div id="appShell" class="hidden min-h-screen w-full">
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-emerald-900/10">
+      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+        <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 min-w-0 text-left">
+          <img src="assets/icon-192.png?v=27" alt="Logo BMN Ambon" class="w-10 h-10 rounded-2xl shadow-soft shrink-0">
+          <span class="min-w-0">
+            <span class="block font-extrabold text-[17px] leading-tight tracking-tight text-slate-900 truncate">BMN Ambon</span>
+            <span id="brandInstansi" class="block text-[11px] text-slate-500 leading-tight truncate">Inventaris Transfer Masuk BMN di Kejaksaan Negeri Ambon</span>
+          </span>
+        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="userBadge" class="badge badge-green hidden sm:inline-flex"></span>
+          <button type="button" id="btnOpenSettings" class="icon-btn" title="Pengaturan" aria-label="Pengaturan"><i data-lucide="settings" class="w-5 h-5"></i></button>
+          <button type="button" id="btnLogout" class="icon-btn hover:!bg-red-50 hover:!text-red-600" title="Keluar" aria-label="Keluar"><i data-lucide="log-out" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent" class="max-w-6xl mx-auto px-4 pt-5 pb-32">
+
+      <!-- ============ BERANDA ============ -->
+      <section id="viewBeranda" class="view-panel active" aria-label="Beranda">
+        <div class="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-brand-800 text-white shadow-soft mb-5">
+          <img src="assets/banner.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-35">
+          <div class="absolute inset-0 bg-gradient-to-r from-brand-900/95 via-brand-800/80 to-brand-700/35"></div>
+          <div class="relative p-5 sm:p-7">
+            <p class="text-amber-300 text-xs font-bold tracking-widest uppercase mb-1.5">Beranda</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Selamat datang, <span id="welcomeName">Pengguna</span></h1>
+            <p id="welcomeDate" class="text-emerald-50/85 text-sm mt-1.5"></p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <button type="button" id="quickAddBtn" data-admin-only class="btn btn-gold btn-sm !py-2.5"><i data-lucide="plus" class="w-4 h-4"></i> Tambah BMN Masuk</button>
+              <button type="button" id="quickArsipBtn" class="btn btn-sm !py-2.5 bg-white/10 text-white border border-white/25 hover:bg-white/20"><i data-lucide="search" class="w-4 h-4"></i> Cari Arsip</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5">
+          <div class="card p-4 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wide">Jenis BMN</p>
+              <span class="w-8 h-8 rounded-xl bg-emerald-50 text-brand grid place-items-center shrink-0"><i data-lucide="package" class="w-4 h-4"></i></span>
+            </div>
+            <p id="statTotalJenis" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tabular-nums">0</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">total barang tercatat</p>
+          </div>
+          <div class="card p-4 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wide">Total Unit</p>
+              <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 grid place-items-center shrink-0"><i data-lucide="boxes" class="w-4 h-4"></i></span>
+            </div>
+            <p id="statTotalUnit" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tabular-nums">0</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">akumulasi seluruh unit</p>
+          </div>
+          <div class="card p-4 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wide">Menunggu</p>
+              <span class="w-8 h-8 rounded-xl bg-yellow-50 text-yellow-600 grid place-items-center shrink-0"><i data-lucide="clock" class="w-4 h-4"></i></span>
+            </div>
+            <p id="statMenunggu" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tabular-nums">0</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">belum dikirim ke bidang</p>
+          </div>
+          <div class="card p-4 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wide">Terkirim</p>
+              <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center shrink-0"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+            </div>
+            <p id="statTerkirim" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tabular-nums">0</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">sudah serah terima BAST</p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-4 sm:gap-5">
+          <div class="card p-4 sm:p-5 lg:col-span-7 min-w-0 overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="min-w-0">
+                <h2 class="font-extrabold text-slate-900 leading-tight">Distribusi BMN per Bidang</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Jumlah unit barang berdasarkan bidang tujuan</p>
+              </div>
+              <span id="chartTotalBadge" class="badge badge-green shrink-0">0 unit</span>
+            </div>
+            <div class="h-60 sm:h-64 w-full min-w-0 overflow-hidden relative">
+              <canvas id="chartBidang" aria-label="Grafik distribusi BMN per bidang" role="img"></canvas>
+              <p id="chartEmpty" class="hidden absolute inset-0 grid place-items-center text-sm text-slate-500 text-center px-4">Belum ada data untuk ditampilkan.</p>
+            </div>
+          </div>
+
+          <div class="card p-4 sm:p-5 lg:col-span-5 min-w-0 overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="min-w-0">
+                <h2 class="font-extrabold text-slate-900 leading-tight">Aktivitas BMN Terbaru</h2>
+                <p class="text-xs text-slate-500 mt-0.5">6 data terakhir yang dicatat</p>
+              </div>
+              <button type="button" id="recentMoreBtn" class="btn btn-soft btn-sm shrink-0">Lihat Semua</button>
+            </div>
+            <div id="recentList" class="space-y-2 max-w-full overflow-hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BMN MASUK ============ -->
+      <section id="viewBmn" class="view-panel" aria-label="BMN Masuk">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+          <div class="min-w-0">
+            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">BMN Masuk</h1>
+            <p class="text-sm text-slate-500 mt-0.5">Surat yang masih menunggu pengiriman atau baru terkirim sebagian.</p>
+          </div>
+          <button type="button" id="btnAddBmnView" data-admin-only class="btn btn-primary hidden"><i data-lucide="plus" class="w-4 h-4"></i> Tambah BMN</button>
+        </div>
+        <div class="card p-3 sm:p-4 mb-4 flex flex-wrap items-center gap-2">
+          <label for="bmnFilterStatus" class="text-xs font-bold text-slate-500">Tampilkan</label>
+          <select id="bmnFilterStatus" class="field !w-auto !py-2 !text-sm">
+            <option value="all">Semua Surat Aktif</option>
+            <option value="Menunggu">Belum Pernah Dikirim</option>
+          </select>
+          <label for="bmnSort" class="text-xs font-bold text-slate-500 sm:ml-2">Urutkan</label>
+          <select id="bmnSort" class="field !w-auto !py-2 !text-sm" aria-label="Urutkan daftar surat BMN Masuk">
+            <option value="tanggal_masuk_desc">Tanggal Masuk (Terbaru)</option>
+            <option value="tanggal_masuk_asc">Tanggal Masuk (Terlama)</option>
+            <option value="tanggal_surat_desc">Tanggal Surat (Terbaru)</option>
+            <option value="tanggal_surat_asc">Tanggal Surat (Terlama)</option>
+            <option value="nomor_surat_asc">Nomor Surat (A-Z)</option>
+            <option value="nomor_surat_desc">Nomor Surat (Z-A)</option>
+            <option value="updated_desc">Terakhir Diperbarui</option>
+          </select>
+          <span id="bmnCount" class="ml-auto text-xs font-semibold text-slate-500"></span>
+        </div>
+        <div id="bmnList" class="space-y-3"></div>
+        <div id="bmnEmpty" class="hidden card p-10 text-center text-slate-500 text-sm">Belum ada data BMN masuk.</div>
+      </section>
+
+      <!-- ============ ARSIP (dengan pencarian) ============ -->
+      <section id="viewArsip" class="view-panel" aria-label="Arsip BMN">
+        <div class="mb-4">
+          <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Arsip BMN</h1>
+          <p class="text-sm text-slate-500 mt-0.5">Surat dipindahkan ke sini setelah semua BMN terkirim; dokumen e-Sign dapat diunggah dari rincian.</p>
+        </div>
+
+        <div class="card p-4 mb-4">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+            <input id="arsipSearch" type="search" class="field !pl-10 !pr-10 !py-3 text-[15px]" placeholder="Cari nama barang, nomor surat, BAST, bidang, penerima..." autocomplete="off" aria-label="Cari arsip">
+            <button type="button" id="arsipSearchClear" class="icon-btn absolute right-1 top-1/2 -translate-y-1/2 hidden !w-8 !h-8" aria-label="Hapus pencarian" title="Hapus pencarian">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 mt-3">
+            <div class="min-w-0">
+              <label class="label" for="arsipFilterBidang">Bidang</label>
+              <select id="arsipFilterBidang" class="field !py-2 !text-sm"><option value="">Semua Bidang</option></select>
+            </div>
+            <div class="min-w-0">
+              <label class="label" for="arsipFilterStatus">Status</label>
+              <select id="arsipFilterStatus" class="field !py-2 !text-sm">
+                <option value="">Semua Arsip</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label class="label" for="arsipFilterDari">Tanggal Masuk (Dari)</label>
+              <input id="arsipFilterDari" type="date" class="field !py-2 !text-sm">
+            </div>
+            <div class="min-w-0">
+              <label class="label" for="arsipFilterSampai">Tanggal Masuk (Sampai)</label>
+              <input id="arsipFilterSampai" type="date" class="field !py-2 !text-sm">
+            </div>
+            <div class="flex items-end min-w-0">
+              <button type="button" id="arsipResetBtn" class="btn btn-outline btn-sm !py-2 !w-full" disabled>
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Filter
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <p id="arsipResultCount" class="text-xs sm:text-sm font-semibold text-slate-600"></p>
+          <div class="flex items-center gap-2">
+            <label for="arsipSort" class="text-xs font-bold text-slate-500 whitespace-nowrap">Urutkan</label>
+            <select id="arsipSort" class="field !w-auto !py-2 !text-sm" aria-label="Urutkan daftar arsip">
+              <option value="tanggal_masuk_desc">Tanggal Masuk (Terbaru)</option>
+              <option value="tanggal_masuk_asc">Tanggal Masuk (Terlama)</option>
+              <option value="tanggal_surat_desc">Tanggal Surat (Terbaru)</option>
+              <option value="tanggal_surat_asc">Tanggal Surat (Terlama)</option>
+              <option value="nomor_surat_asc">Nomor Surat (A-Z)</option>
+              <option value="nomor_surat_desc">Nomor Surat (Z-A)</option>
+              <option value="updated_desc">Terakhir Diperbarui</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="arsipList" class="space-y-3"></div>
+        <div id="arsipEmpty" class="hidden card p-10 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 text-slate-400 grid place-items-center mb-3"><i data-lucide="search-x" class="w-7 h-7"></i></div>
+          <p class="font-bold text-slate-700">Tidak ada arsip yang cocok</p>
+          <p class="text-sm text-slate-500 mt-1">Coba kata kunci lain atau reset filter pencarian.</p>
+          <button type="button" id="arsipEmptyResetBtn" class="btn btn-soft btn-sm mt-4">Reset Filter</button>
+        </div>
+        <div class="text-center mt-4">
+          <button type="button" id="arsipLoadMoreBtn" class="btn btn-outline btn-sm hidden">Muat lebih banyak</button>
+        </div>
+      </section>
+
+      <!-- ============ LAPORAN ============ -->
+      <section id="viewLaporan" class="view-panel" aria-label="Laporan">
+        <div class="mb-4">
+          <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Laporan</h1>
+          <p class="text-sm text-slate-500 mt-0.5">Rekap BMN masuk bulanan / tahunan, siap cetak PDF dan ekspor Excel.</p>
+        </div>
+
+        <div class="card p-4 mb-4">
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <div class="min-w-0">
+              <label class="label" for="lapPeriode">Periode</label>
+              <select id="lapPeriode" class="field !py-2 !text-sm">
+                <option value="semua">Semua Periode</option>
+                <option value="bulanan">Bulanan</option>
+                <option value="tahunan">Tahunan</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label class="label" for="lapBulan">Bulan</label>
+              <select id="lapBulan" class="field !py-2 !text-sm" disabled>
+                <option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option>
+                <option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option>
+                <option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option>
+                <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label class="label" for="lapTahun">Tahun</label>
+              <select id="lapTahun" class="field !py-2 !text-sm"></select>
+            </div>
+            <div class="min-w-0">
+              <label class="label" for="lapBidang">Bidang</label>
+              <select id="lapBidang" class="field !py-2 !text-sm"><option value="">Semua Bidang</option></select>
+            </div>
+            <div class="min-w-0">
+              <label class="label" for="lapStatus">Status</label>
+              <select id="lapStatus" class="field !py-2 !text-sm">
+                <option value="">Semua Status</option>
+                <option value="Menunggu">Menunggu Dikirim</option>
+                <option value="Terkirim">Terkirim</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button type="button" id="lapUseArsipBtn" class="btn btn-soft btn-sm !py-2.5"><i data-lucide="filter" class="w-4 h-4"></i> Pakai Filter Arsip</button>
+            <button type="button" id="btnExportExcel" class="btn btn-primary btn-sm !py-2.5"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Ekspor Excel (.xlsx)</button>
+            <button type="button" id="btnPrintPdf" class="btn btn-gold btn-sm !py-2.5"><i data-lucide="printer" class="w-4 h-4"></i> Cetak / Simpan PDF</button>
+            <button type="button" id="btnPrintByBidang" class="btn btn-gold btn-sm !py-2.5"><i data-lucide="files" class="w-4 h-4"></i> Cetak Laporan Per Bidang</button>
+          </div>
+        </div>
+
+        <div id="lapSummary" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4"></div>
+
+        <div class="card p-4 min-w-0 overflow-hidden">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="min-w-0">
+              <h2 class="font-extrabold text-slate-900">Pratinjau Laporan</h2>
+              <p id="lapPeriodLabel" class="text-xs text-slate-500"></p>
+            </div>
+          </div>
+          <div id="lapTableWrap" class="overflow-x-auto -mx-1 px-1"></div>
+        </div>
+      </section>
+
+      <!-- ============ PENGATURAN ============ -->
+      <section id="viewPengaturan" class="view-panel" aria-label="Pengaturan">
+        <div class="mb-4">
+          <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Pengaturan</h1>
+          <p class="text-sm text-slate-500 mt-0.5">Kelola instansi pengirim, koneksi server, akun, bidang, log aktivitas, dan keamanan akun.</p>
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto pb-2 mb-4 -mx-1 px-1" id="settingsTabBar">
+          <button type="button" data-settings-tab="koneksi" data-admin-only class="settings-tab btn btn-outline btn-sm !py-2.5 hidden shrink-0"><i data-lucide="wifi" class="w-4 h-4"></i> Koneksi Server</button>
+          <button type="button" data-settings-tab="pengirim" data-admin-only class="settings-tab btn btn-outline btn-sm !py-2.5 hidden shrink-0"><i data-lucide="building" class="w-4 h-4"></i> Instansi Pengirim</button>
+          <button type="button" data-settings-tab="akun" data-admin-only class="settings-tab btn btn-outline btn-sm !py-2.5 hidden shrink-0"><i data-lucide="users" class="w-4 h-4"></i> Akun Pengguna</button>
+          <button type="button" data-settings-tab="bidang" data-admin-only class="settings-tab btn btn-outline btn-sm !py-2.5 hidden shrink-0"><i data-lucide="building-2" class="w-4 h-4"></i> Bidang</button>
+          <button type="button" data-settings-tab="log" data-admin-only class="settings-tab btn btn-outline btn-sm !py-2.5 hidden shrink-0"><i data-lucide="history" class="w-4 h-4"></i> Log Aktivitas</button>
+          <button type="button" data-settings-tab="keamanan" class="settings-tab btn btn-outline btn-sm !py-2.5 shrink-0"><i data-lucide="key-round" class="w-4 h-4"></i> Ganti Password</button>
+        </div>
+
+        <div id="settingsTabDemo" class="settings-pane card p-4 sm:p-5 hidden">
+          <h2 class="font-extrabold text-slate-900">Pengaturan Mode Demo</h2>
+          <p class="text-sm text-slate-500 mt-1">Pengaturan koneksi server, akun pengguna, dan ganti password tidak tersedia dalam Mode Demo.</p>
+        </div>
+
+        <!-- Tab: Koneksi Server -->
+        <div id="settingsTabKoneksi" class="settings-pane card p-4 sm:p-5 hidden">
+          <h2 class="font-extrabold text-slate-900">Koneksi Server</h2>
+          <p class="text-sm text-slate-500 mt-1 mb-3">URL Web App Google Apps Script (berakhiran <span class="font-mono text-xs">/exec</span>) dengan database Google Sheets + Google Drive. Alamat ini terisi otomatis lewat <span class="font-mono text-xs">config.js</span>.</p>
+          <label class="label" for="settingApiUrl">URL Server Apps Script</label>
+          <input id="settingApiUrl" type="url" class="field font-mono !text-xs sm:!text-sm" placeholder="https://script.google.com/macros/s/AKfycb.../exec" autocomplete="off" spellcheck="false">
+          <div class="flex flex-wrap gap-2 mt-3">
+            <button type="button" id="btnSaveApiUrl" class="btn btn-primary btn-sm !py-2.5"><i data-lucide="save" class="w-4 h-4"></i> Simpan URL</button>
+            <button type="button" id="btnTestConn" class="btn btn-soft btn-sm !py-2.5"><i data-lucide="wifi" class="w-4 h-4"></i> Uji Koneksi</button>
+            <button type="button" id="btnCopyConfig" class="btn btn-outline btn-sm !py-2.5"><i data-lucide="copy" class="w-4 h-4"></i> Salin config.js</button>
+          </div>
+          <div id="connStatus" class="hidden mt-3 text-sm font-medium rounded-xl px-3 py-2.5 border" role="status"></div>
+          <div class="mt-4">
+            <p class="text-xs font-bold text-slate-500 mb-1.5">Tempel ke <span class="font-mono">config.js</span> agar semua perangkat otomatis terhubung ke backend Apps Script:</p>
+            <div class="bg-slate-950 text-emerald-200 rounded-2xl p-4 text-xs overflow-x-auto">
+              <pre id="configSnippet" class="whitespace-pre"></pre>
+            </div>
+          </div>
+          <div class="mt-5 pt-5 border-t border-slate-200">
+            <h3 class="font-extrabold text-slate-900">Identitas Aplikasi</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-3">Teks di bawah nama <span class="font-semibold">BMN Ambon</span> pada header dan halaman login.</p>
+            <label class="label" for="settingInstansi">Nama Instansi (subjudul)</label>
+            <input id="settingInstansi" type="text" class="field" maxlength="100" placeholder="Inventaris Transfer Masuk BMN di Kejaksaan Negeri Ambon" autocomplete="off">
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button type="button" id="btnSaveInstansi" class="btn btn-primary btn-sm !py-2.5"><i data-lucide="save" class="w-4 h-4"></i> Simpan Nama Instansi</button>
+            </div>
+            <div id="instansiStatus" class="hidden mt-3 text-sm font-medium rounded-xl px-3 py-2.5 border" role="status"></div>
+          </div>
+          <div class="mt-5 pt-5 border-t border-slate-200">
+            <h3 class="font-extrabold text-slate-900">Penanda Tangan Dokumen</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-3">Identitas Kepala Kejaksaan Negeri akan mengisi bagian tanda tangan Surat Balasan dan kolom Mengetahui pada BAST.</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="sm:col-span-2">
+                <label class="label" for="settingKajariNama">Nama Kepala Kejaksaan Negeri</label>
+                <input id="settingKajariNama" type="text" class="field" maxlength="120" autocomplete="off">
+              </div>
+              <div>
+                <label class="label" for="settingKajariNip">NIP</label>
+                <input id="settingKajariNip" type="text" class="field" maxlength="120" autocomplete="off">
+              </div>
+              <div>
+                <label class="label" for="settingKajariPangkat">Pangkat / Golongan</label>
+                <input id="settingKajariPangkat" type="text" class="field" maxlength="120" autocomplete="off">
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button type="button" id="btnSaveKajari" class="btn btn-primary btn-sm !py-2.5"><i data-lucide="save" class="w-4 h-4"></i> Simpan Identitas</button>
+            </div>
+            <div id="kajariStatus" class="hidden mt-3 text-sm font-medium rounded-xl px-3 py-2.5 border" role="status"></div>
+          </div>
+          <div class="mt-5 pt-5 border-t border-slate-200">
+            <h3 class="font-extrabold text-slate-900">Pihak Pertama BAST</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-3">Pilih bidang sumber. Nama, NIP/NRP, pangkat, dan jabatan Pihak Pertama mengikuti identitas Kasi pada tab Bidang.</p>
+            <div>
+              <label class="label" for="settingPihakPertamaBidang">Bidang Pihak Pertama</label>
+              <select id="settingPihakPertamaBidang" class="field">
+                <option value="">Pilih bidang dengan identitas Kasi lengkap</option>
+              </select>
+            </div>
+            <p id="settingPihakPertamaPreview" class="text-xs text-slate-600 mt-2" aria-live="polite"></p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button type="button" id="btnSavePihakPertama" class="btn btn-primary btn-sm !py-2.5"><i data-lucide="save" class="w-4 h-4"></i> Simpan Bidang Pihak Pertama</button>
+            </div>
+            <div id="pihakPertamaStatus" class="hidden mt-3 text-sm font-medium rounded-xl px-3 py-2.5 border" role="status"></div>
+          </div>
+        </div>
+
+        <div id="settingsTabPengirim" class="settings-pane card p-4 sm:p-5 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-extrabold text-slate-900">Instansi Pengirim Surat</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Daftar ini menjadi pilihan pada form Surat masuk. Perubahan berlaku setelah disimpan.</p>
+            </div>
+            <button type="button" id="btnAddSenderInstitution" class="btn btn-soft btn-sm !py-2.5"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Pilihan</button>
+          </div>
+          <div id="senderInstitutionList" class="space-y-2.5"></div>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <button type="button" id="btnSaveSenderInstitutions" class="btn btn-primary btn-sm !py-2.5"><i data-lucide="save" class="w-4 h-4"></i> Simpan Daftar</button>
+          </div>
+          <div id="senderInstitutionStatus" class="hidden mt-3 text-sm font-medium rounded-xl px-3 py-2.5 border" role="status"></div>
+        </div>
+
+        <!-- Tab: Akun Pengguna -->
+        <div id="settingsTabAkun" class="settings-pane card p-4 sm:p-5 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-extrabold text-slate-900">Akun Pengguna</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Admin memegang kontrol penuh; User hanya dapat melihat data.</p>
+            </div>
+            <button type="button" id="btnAddUser" class="btn btn-primary btn-sm !py-2.5"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Akun</button>
+          </div>
+          <div id="usersList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Tab: Bidang -->
+        <div id="settingsTabBidang" class="settings-pane card p-4 sm:p-5 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-extrabold text-slate-900">Data Bidang</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Daftar bidang tujuan distribusi BMN di Kejaksaan Negeri Ambon.</p>
+            </div>
+            <button type="button" id="btnAddBidang" class="btn btn-primary btn-sm !py-2.5"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Bidang</button>
+          </div>
+          <div id="bidangList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Tab: Log Aktivitas -->
+        <div id="settingsTabLog" class="settings-pane card p-4 sm:p-5 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-extrabold text-slate-900">Log Aktivitas</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Catatan 200 aktivitas terakhir di aplikasi.</p>
+            </div>
+            <button type="button" id="btnRefreshLogs" class="btn btn-soft btn-sm !py-2.5"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Muat Ulang</button>
+          </div>
+          <div id="logsList" class="space-y-2"></div>
+        </div>
+
+        <!-- Tab: Keamanan -->
+        <div id="settingsTabKeamanan" class="settings-pane card p-4 sm:p-5 hidden">
+          <h2 class="font-extrabold text-slate-900">Ganti Password</h2>
+          <p class="text-xs text-slate-500 mt-0.5 mb-3">Akun: <span id="cpUsername" class="font-bold text-slate-700"></span></p>
+          <form id="changePasswordForm" class="space-y-3.5 max-w-md" novalidate>
+            <div>
+              <label class="label" for="cpOld">Password Saat Ini</label>
+              <input id="cpOld" type="password" class="field" autocomplete="current-password" required>
+            </div>
+            <div>
+              <label class="label" for="cpNew">Password Baru</label>
+              <input id="cpNew" type="password" class="field" autocomplete="new-password" placeholder="Minimal 8 karakter" required>
+            </div>
+            <div>
+              <label class="label" for="cpConfirm">Ulangi Password Baru</label>
+              <input id="cpConfirm" type="password" class="field" autocomplete="new-password" required>
+            </div>
+            <div id="cpMsg" class="hidden text-sm rounded-xl px-3 py-2.5 border"></div>
+            <button type="submit" id="btnSubmitPassword" class="btn btn-primary"><i data-lucide="key-round" class="w-4 h-4"></i> Simpan Password Baru</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ BOTTOM NAVIGATION ============ -->
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <div id="bottomNavInner" class="bottom-nav-inner">
+        <button type="button" class="nav-item active" data-nav="beranda"><i data-lucide="house" class="w-5 h-5"></i><span>Beranda</span></button>
+        <button type="button" class="nav-item" data-nav="bmn"><i data-lucide="package-plus" class="w-5 h-5"></i><span>BMN Masuk</span></button>
+        <div id="navPlusWrap" data-admin-only class="flex flex-col items-center">
+          <button type="button" id="navAddBtn" class="nav-plus" aria-label="Tambah BMN Masuk" title="Tambah BMN Masuk"><i data-lucide="plus" class="w-7 h-7"></i></button>
+          <span class="nav-plus-label">Tambah</span>
+        </div>
+        <button type="button" class="nav-item" data-nav="arsip"><i data-lucide="archive" class="w-5 h-5"></i><span>Arsip</span></button>
+        <button type="button" class="nav-item" data-nav="laporan"><i data-lucide="file-bar-chart-2" class="w-5 h-5"></i><span>Laporan</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================== MODALS ===================== -->
+
+  <!-- Modal: Tambah / Edit BMN (multi-barang) -->
+  <div id="modalAdd" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalAddTitle">
+    <div class="modal-card max-w-2xl p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="min-w-0">
+          <h2 id="modalAddTitle" class="text-lg font-extrabold text-slate-900">Tambah BMN Masuk</h2>
+          <p id="modalAddSubtitle" class="text-xs text-slate-500 mt-0.5">Catat transfer BMN dari Kejagung. Satu bidang tujuan bisa berisi banyak barang.</p>
+        </div>
+        <button type="button" class="icon-btn -mt-1 -mr-1" data-close-modal="modalAdd" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form id="formAddBmn" class="space-y-4" novalidate>
+        <input type="hidden" id="editBmnId">
+
+        <!-- Scan Surat Otomatis (OCR foto/PDF) — di paling atas form agar langsung terlihat & bisa diklik -->
+        <div id="ocrPanel" class="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-3.5">
+          <div class="flex items-start gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-white text-brand grid place-items-center shrink-0 border border-emerald-100"><i data-lucide="scan-text" class="w-4 h-4"></i></span>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold text-slate-800">Scan Surat Otomatis <span class="font-medium text-slate-500">(OCR Foto / PDF)</span></p>
+              <p id="ocrStatus" class="text-[11px] text-slate-600 mt-0.5 leading-snug">Unggah foto atau PDF surat masuk untuk mengisi otomatis nomor, tanggal, perihal/hal, tembusan, bidang, daftar barang, dan keterangan. OCR PDF hanya membaca maksimal 2 halaman pertama. Hasil dapat diedit dan tetap perlu diperiksa.</p>
+              <div id="ocrResult" class="hidden mt-2 text-[11px] leading-snug text-slate-700 bg-white/85 border border-emerald-100 rounded-xl p-2.5"></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mt-2.5">
+            <button type="button" id="btnPickOcrFile" class="btn btn-primary btn-sm"><i data-lucide="upload" class="w-3.5 h-3.5"></i><span>Upload Foto / PDF</span></button>
+            <button type="button" id="btnScanSurat" class="btn btn-soft btn-sm hidden"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Scan Ulang</span></button>
+            <span class="text-[10px] text-slate-500">JPG, PNG, WEBP, atau PDF maks 6 MB</span>
+          </div>
+          <input id="ocrFileInput" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="hidden">
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
+            <label class="label" for="addTanggalMasuk">Tanggal Masuk <span class="text-red-500">*</span></label>
+            <input id="addTanggalMasuk" type="date" class="field" required>
+          </div>
+          <div class="min-w-0">
+            <label class="label" for="addTanggalSurat">Tanggal Surat <span class="text-slate-400 font-medium">(opsional)</span></label>
+            <input id="addTanggalSurat" type="date" class="field">
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
+            <label class="label" for="addNomorSurat">No. Surat Masuk</label>
+            <input id="addNomorSurat" type="text" class="field" placeholder="Contoh: B-123/KP.01/2026" maxlength="120" autocomplete="off">
+          </div>
+          <div class="min-w-0">
+            <label class="label" for="addPerihal">Perihal Surat <span class="text-red-500">*</span></label>
+            <textarea id="addPerihal" rows="2" class="field" placeholder="Contoh: Penyerahan Barang Milik Negara" maxlength="2000" required></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label class="label" for="addPengirimSurat">Instansi Pengirim / Jabatan Penandatangan</label>
+          <select id="addPengirimSurat" class="field">
+            <option value="">— Pilih instansi pengirim —</option>
+          </select>
+          <p class="text-[11px] text-slate-500 mt-1">OCR memilih otomatis hanya jika hasilnya cocok dengan pilihan yang dikelola admin.</p>
+        </div>
+
+        <div>
+          <label class="label" for="addTembusan">Tembusan <span class="text-slate-400 font-medium">(draf OCR · dapat diedit)</span></label>
+          <textarea id="addTembusan" rows="3" class="field" placeholder="Satu tembusan per baris, contoh: 1. Yth. Kepala Kejaksaan Tinggi Maluku" maxlength="2000"></textarea>
+          <p class="text-[11px] text-slate-500 mt-1">Akan dimasukkan ke bagian Tembusan pada Surat Balasan. Periksa hasil OCR sebelum membuat surat.</p>
+        </div>
+
+        <div>
+          <label class="label" for="addBidang">BMN untuk Bidang <span class="text-red-500">*</span></label>
+          <select id="addBidang" class="field" required></select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label class="label !mb-0">Daftar Barang <span class="text-red-500">*</span></label>
+            <span id="barangSummaryBadge" class="badge badge-green">0 jenis · 0 unit</span>
+          </div>
+          <div id="barangRowsContainer" class="space-y-2.5"></div>
+          <button type="button" id="addBarangRowBtn" class="btn btn-soft btn-sm mt-2.5"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Barang</button>
+        </div>
+
+        <div>
+          <label class="label" for="addKeterangan">Keterangan</label>
+          <textarea id="addKeterangan" rows="2" class="field" placeholder="Catatan tambahan (opsional)" maxlength="500"></textarea>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
+            <label class="label">Surat BMN Masuk <span class="text-slate-400 font-medium">(opsional · foto/PDF)</span></label>
+            <label class="file-drop" for="addSuratMasuk">
+              <i data-lucide="file-up" class="w-5 h-5 text-brand shrink-0"></i>
+              <span class="text-xs text-slate-600 leading-snug"><span class="font-bold text-slate-800 block">Pilih file surat</span>JPG, PNG, WEBP, atau PDF (bisa di-scan otomatis) maks 6 MB</span>
+            </label>
+            <input id="addSuratMasuk" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="hidden">
+            <div id="suratMasukPreview" class="file-preview"></div>
+          </div>
+          <div class="min-w-0">
+            <label class="label">Foto BMN <span class="text-slate-400 font-medium">(opsional · beberapa foto)</span></label>
+            <label class="file-drop" for="addFotoBMN">
+              <i data-lucide="camera" class="w-5 h-5 text-brand shrink-0"></i>
+              <span class="text-xs text-slate-600 leading-snug"><span class="font-bold text-slate-800 block">Pilih foto barang</span>JPG, PNG, WEBP · maks 10 foto per unggahan, 6 MB per foto</span>
+            </label>
+            <input id="addFotoBMN" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" multiple>
+            <div id="fotoBmnPreview" class="file-preview"></div>
+          </div>
+        </div>
+
+        <div id="addFormError" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5" role="alert"></div>
+
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-1">
+          <button type="button" class="btn btn-outline" data-close-modal="modalAdd">Batal</button>
+          <button type="submit" id="btnSubmitAdd" class="btn btn-primary"><i data-lucide="save" class="w-4 h-4"></i><span>Simpan BMN</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Buat Surat Balasan -->
+  <div id="modalSuratBalasan" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="balasanTitle">
+    <div class="modal-card max-w-xl p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <h2 id="balasanTitle" class="text-lg font-extrabold text-slate-900">Buat Surat Balasan</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Salinan template Google Docs dibuat dan disimpan ke Drive. Nomor resmi tetap diisi admin.</p>
+        </div>
+        <button type="button" class="icon-btn -mt-1 -mr-1" data-close-modal="modalSuratBalasan" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="formSuratBalasan" class="space-y-3.5" novalidate>
+        <input type="hidden" id="balasanSuratId">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="label" for="balasanNomor">Nomor Surat Balasan <span class="text-red-500">*</span></label>
+            <input id="balasanNomor" type="text" class="field" maxlength="120" placeholder="Nomor resmi dari register surat" required>
+          </div>
+          <div>
+            <label class="label" for="balasanTanggal">Tanggal Surat <span class="text-red-500">*</span></label>
+            <input id="balasanTanggal" type="date" class="field" required>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="balasanPengirim">Instansi / Jabatan Pengirim / Yth <span class="text-red-500">*</span></label>
+          <input id="balasanPengirim" type="text" class="field" maxlength="200" placeholder="Periksa dan koreksi draf hasil OCR" required>
+        </div>
+        <div>
+          <label class="label" for="balasanKota">Kota tujuan</label>
+          <input id="balasanKota" type="text" class="field" maxlength="80" value="Jakarta">
+        </div>
+        <p class="rounded-xl bg-amber-50 border border-amber-100 p-3 text-xs text-amber-800">Sebelum membuat surat, pastikan Perihal, nomor/tanggal surat masuk, dan identitas penanda tangan di Pengaturan sudah benar.</p>
+        <div id="balasanDocResult" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm"></div>
+        <div id="balasanFormError" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5" role="alert"></div>
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-1">
+          <button type="button" class="btn btn-outline" data-close-modal="modalSuratBalasan">Tutup</button>
+          <button type="submit" id="btnSubmitBalasan" class="btn btn-primary"><i data-lucide="file-plus-2" class="w-4 h-4"></i><span>Buat Google Docs</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Kirim ke Bidang (BAST) -->
+  <div id="modalKirim" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalKirimTitle">
+    <div class="modal-card max-w-xl p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="min-w-0">
+          <h2 id="modalKirimTitle" class="text-lg font-extrabold text-slate-900">Kirim BMN ke Bidang</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Lengkapi Berita Acara Serah Terima (BAST).</p>
+        </div>
+        <button type="button" class="icon-btn -mt-1 -mr-1" data-close-modal="modalKirim" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form id="formKirim" class="space-y-4" novalidate>
+        <input type="hidden" id="kirimSuratId" value="">
+        <div id="kirimSummary" class="rounded-2xl bg-emerald-50 border border-emerald-100 p-3.5 text-sm"></div>
+
+        <div>
+          <p class="label">Cara Pengiriman <span class="text-red-500">*</span></p>
+          <div class="grid sm:grid-cols-2 gap-2.5" role="radiogroup" aria-label="Cara pengiriman">
+            <label class="kirim-mode-card" for="kirimModeSingle">
+              <input type="radio" name="kirimMode" id="kirimModeSingle" value="single" checked>
+              <span class="min-w-0 block">
+                <span class="block text-sm font-bold text-slate-800">Satu bidang untuk semua barang</span>
+                <span class="block text-[11px] text-slate-500 mt-0.5 leading-snug">Semua barang pada surat ini dikirim ke bidang yang sama — cukup 1 BAST.</span>
+              </span>
+            </label>
+            <label class="kirim-mode-card" for="kirimModeMulti">
+              <input type="radio" name="kirimMode" id="kirimModeMulti" value="multi">
+              <span class="min-w-0 block">
+                <span class="block text-sm font-bold text-slate-800">Berbeda-beda per bidang</span>
+                <span class="block text-[11px] text-slate-500 mt-0.5 leading-snug">Tentukan bidang dan jumlah unit tiap barang. Satu jenis barang dapat dibagi ke beberapa bidang; 1 BAST dibuat per bidang.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div id="kirimSingleWrap" class="min-w-0">
+          <label class="label" for="kirimSingleBidang">Bidang Tujuan (untuk semua barang) <span class="text-red-500">*</span></label>
+          <select id="kirimSingleBidang" class="field"><option value="">— Pilih Bidang Tujuan —</option></select>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Barang pada Surat Ini</p>
+            <span id="kirimItemMeta" class="text-[11px] font-semibold text-slate-500"></span>
+          </div>
+          <div id="kirimItemsList" class="space-y-2"></div>
+        </div>
+
+        <div id="kirimBastWrap" class="min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Dokumen BAST per Bidang</p>
+            <span id="kirimBastCountBadge" class="badge badge-slate">— BAST</span>
+          </div>
+          <div id="kirimBastSections" class="space-y-3"></div>
+          <div id="kirimBastEmpty" class="hidden rounded-2xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500">Pilih bidang tujuan terlebih dahulu untuk menampilkan formulir BAST.</div>
+        </div>
+
+        <div id="kirimFormError" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5" role="alert"></div>
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-1">
+          <button type="button" class="btn btn-outline" data-close-modal="modalKirim">Batal</button>
+          <button type="submit" id="btnSubmitKirim" class="btn btn-gold"><i data-lucide="send" class="w-4 h-4"></i><span>Konfirmasi &amp; Kirim</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Detail BMN -->
+  <div id="modalDetail" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card max-w-3xl p-5 sm:p-6" id="detailContent"></div>
+  </div>
+
+  <!-- Modal: Preview Dokumen -->
+  <div id="modalPreview" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal-card max-w-4xl p-4 sm:p-5">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div class="min-w-0">
+          <h2 id="previewTitle" class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Pratinjau Dokumen</h2>
+          <p id="previewSubtitle" class="text-xs text-slate-500 truncate"></p>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <a id="previewOpenLink" href="#" target="_blank" rel="noopener" class="btn btn-soft btn-sm"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Buka</a>
+          <button type="button" class="icon-btn -mr-1" data-close-modal="modalPreview" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+      <div id="previewBody" class="rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Konfirmasi (Hapus / aksi penting) -->
+  <div id="modalConfirm" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card max-w-md p-5 sm:p-6">
+      <div class="flex items-start gap-3">
+        <div id="confirmIconWrap" class="w-11 h-11 rounded-2xl bg-red-50 text-red-600 grid place-items-center shrink-0">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 id="confirmTitle" class="text-lg font-extrabold text-slate-900">Hapus Data?</h2>
+          <p id="confirmText" class="text-sm text-slate-600 mt-1.5 leading-relaxed break-words"></p>
+        </div>
+      </div>
+      <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 mt-5">
+        <button type="button" class="btn btn-outline" data-close-modal="modalConfirm">Batal</button>
+        <button type="button" id="btnConfirmAction" class="btn btn-danger"><span id="confirmActionLabel">Hapus</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Koneksi Server (halaman login) -->
+  <div id="modalConn" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="connModalTitle">
+    <div class="modal-card max-w-md p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <div>
+          <h2 id="connModalTitle" class="text-lg font-extrabold text-slate-900">Koneksi Server</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Hubungkan aplikasi ke backend Google Apps Script + Google Sheets.</p>
+        </div>
+        <button type="button" class="icon-btn -mt-1 -mr-1" data-close-modal="modalConn" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-slate-500 mb-3 leading-relaxed">Masukkan URL Web App Google Apps Script yang berakhiran <span class="font-mono">/exec</span> (contoh: <span class="font-mono">https://script.google.com/macros/s/AKfycb.../exec</span>). URL disimpan di perangkat ini dan dapat diubah lagi oleh Admin di menu <b>Pengaturan → Koneksi Server</b>.</p>
+      <label class="label" for="connUrlInput">URL Server Apps Script</label>
+      <input id="connUrlInput" type="url" class="field font-mono !text-xs" placeholder="https://script.google.com/macros/s/AKfycb.../exec" autocomplete="off" spellcheck="false">
+      <div id="connModalMsg" class="hidden mt-3 text-sm font-medium rounded-xl px-3 py-2.5 border" role="status"></div>
+      <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 mt-4">
+        <button type="button" class="btn btn-outline" data-close-modal="modalConn">Batal</button>
+        <button type="button" id="btnConnSave" class="btn btn-primary"><i data-lucide="plug-zap" class="w-4 h-4"></i> Simpan &amp; Uji</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Tambah / Edit Akun -->
+  <div id="modalUser" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalUserTitle">
+    <div class="modal-card max-w-md p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <h2 id="modalUserTitle" class="text-lg font-extrabold text-slate-900">Tambah Akun</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Kelola akses pengguna aplikasi.</p>
+        </div>
+        <button type="button" class="icon-btn -mt-1 -mr-1" data-close-modal="modalUser" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="formUser" class="space-y-3.5" novalidate>
+        <input type="hidden" id="userEditOriginal">
+        <div>
+          <label class="label" for="userUsername">Username <span class="text-red-500">*</span></label>
+          <input id="userUsername" type="text" class="field" placeholder="Contoh: operator1" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+        <div>
+          <label class="label" for="userNama">Nama Lengkap</label>
+          <input id="userNama" type="text" class="field" placeholder="Nama lengkap pengguna" maxlength="80" autocomplete="off">
+        </div>
+        <div>
+          <label class="label" for="userRole">Role</label>
+          <select id="userRole" class="field">
+            <option value="user">User — hanya melihat &amp; mencari arsip</option>
+            <option value="admin">Admin — kontrol penuh</option>
+          </select>
+        </div>
+        <div>
+          <label class="label" for="userPassword" id="userPasswordLabel">Password <span class="text-red-500">*</span></label>
+          <input id="userPassword" type="password" class="field" placeholder="Minimal 8 karakter" autocomplete="new-password">
+        </div>
+        <label class="flex items-center gap-2 text-sm font-semibold text-slate-700" id="userAktifWrap">
+          <input id="userAktif" type="checkbox" class="w-4 h-4 accent-[#292722]" checked> Akun aktif
+        </label>
+        <div id="userFormError" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5" role="alert"></div>
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-1">
+          <button type="button" class="btn btn-outline" data-close-modal="modalUser">Batal</button>
+          <button type="submit" id="btnSubmitUser" class="btn btn-primary"><i data-lucide="save" class="w-4 h-4"></i> Simpan Akun</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Tambah / Edit Bidang -->
+  <div id="modalBidang" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalBidangTitle">
+    <div class="modal-card max-w-md p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <h2 id="modalBidangTitle" class="text-lg font-extrabold text-slate-900">Tambah Bidang</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Bidang tujuan distribusi BMN.</p>
+        </div>
+        <button type="button" class="icon-btn -mt-1 -mr-1" data-close-modal="modalBidang" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="formBidang" class="space-y-3.5" novalidate>
+        <input type="hidden" id="bidangEditOriginal">
+        <div>
+          <label class="label" for="bidangKode">Kode Bidang <span class="text-red-500">*</span></label>
+          <input id="bidangKode" type="text" class="field uppercase" placeholder="Contoh: PIDUM" maxlength="10" autocomplete="off" spellcheck="false">
+        </div>
+        <div>
+          <label class="label" for="bidangNama">Nama Bidang <span class="text-red-500">*</span></label>
+          <input id="bidangNama" type="text" class="field" placeholder="Contoh: Pidana Umum" maxlength="100" autocomplete="off">
+        </div>
+        <div>
+          <label class="label" for="bidangNamaKasi">Nama Kepala Seksi</label>
+          <input id="bidangNamaKasi" type="text" class="field" maxlength="120" autocomplete="off">
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="label" for="bidangNipKasi">NIP</label>
+            <input id="bidangNipKasi" type="text" class="field" maxlength="40" autocomplete="off">
+          </div>
+          <div>
+            <label class="label" for="bidangNrpKasi">NRP (wajib untuk BAST)</label>
+            <input id="bidangNrpKasi" type="text" class="field" maxlength="40" autocomplete="off">
+          </div>
+        </div>
+        <div>
+          <label class="label" for="bidangPangkatKasi">Pangkat / Golongan</label>
+          <input id="bidangPangkatKasi" type="text" class="field" maxlength="80" autocomplete="off">
+        </div>
+        <label class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+          <input id="bidangAktif" type="checkbox" class="w-4 h-4 accent-[#292722]" checked> Bidang aktif (bisa dipilih untuk BMN baru)
+        </label>
+        <div id="bidangFormError" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5" role="alert"></div>
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-1">
+          <button type="button" class="btn btn-outline" data-close-modal="modalBidang">Batal</button>
+          <button type="submit" id="btnSubmitBidang" class="btn btn-primary"><i data-lucide="save" class="w-4 h-4"></i> Simpan Bidang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Area cetak PDF (hanya tampil saat print) -->
+  <div id="printArea" aria-hidden="true"></div>
+
+  <!-- Toast notifications -->
+  <div id="toastWrap" class="fixed top-4 right-4 z-[80] space-y-2 w-[min(92vw,360px)] pointer-events-none" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="config.js"></script>
+  <script src="ocr.js?v=9"></script>
+  <script src="app.js?v=42"></script>
+
+
+</body>
+</html>

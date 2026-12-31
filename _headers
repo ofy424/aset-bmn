@@ -1,0 +1,20 @@
+# Header keamanan & cache untuk Cloudflare Pages.
+# File ini dibaca otomatis oleh Cloudflare Pages dan tidak ikut tampil di situs.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Selalu revalidasi agar pembaruan aplikasi & konfigurasi cepat terbaca.
+/index.html
+  Cache-Control: no-cache
+
+/config.js
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.json
+  Cache-Control: no-cache
