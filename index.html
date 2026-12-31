@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#292722">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="BMN Ambon - Aplikasi Pengelolaan Barang Milik Negara Masuk di Kejaksaan Negeri Ambon.">
-  <title>BMN Ambon - Pengelolaan BMN Masuk</title>
+  <meta name="description" content="Aset BMN - Aplikasi Pengelolaan Barang Milik Negara Masuk (Inventaris Transfer Masuk BMN).">
+  <title>Aset BMN - Inventaris Transfer Masuk BMN</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=27">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=27">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=27">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=28">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=28">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=28">
   <link rel="stylesheet" href="styles.css?v=9">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -59,10 +59,10 @@
           <i data-lucide="shield-check" class="w-4 h-4"></i> Sistem Informasi Internal
         </div>
         <div class="flex items-center gap-3">
-          <img src="assets/icon-192.png?v=27" alt="Logo BMN Ambon" class="w-14 h-14 rounded-2xl shadow-soft shrink-0">
-          <h1 class="text-4xl xl:text-5xl font-extrabold leading-tight tracking-tight">BMN Ambon</h1>
+          <img src="assets/icon-192.png?v=28" alt="Logo Aset BMN" class="w-14 h-14 rounded-2xl shadow-soft shrink-0">
+          <h1 class="text-4xl xl:text-5xl font-extrabold leading-tight tracking-tight">Aset BMN</h1>
         </div>
-        <p class="mt-4 text-emerald-50/85 text-lg leading-relaxed max-w-md">Pencatatan BMN transfer masuk yang cepat, rapi, dan terarsip di Kejaksaan Negeri Ambon.</p>
+        <p class="mt-4 text-emerald-50/85 text-lg leading-relaxed max-w-md">Pencatatan inventaris transfer masuk BMN yang cepat, rapi, dan terarsip.</p>
         <div class="mt-7 grid grid-cols-3 gap-3 max-w-md text-sm">
           <div class="rounded-2xl bg-white/10 border border-white/10 p-3">
             <i data-lucide="package-plus" class="w-5 h-5 text-amber-300 mb-2"></i>
@@ -81,13 +81,13 @@
 
       <div class="card w-full p-5 sm:p-7 !rounded-3xl">
         <div class="rounded-2xl overflow-hidden mb-5 aspect-video bg-emerald-900">
-          <img src="assets/banner.jpg" alt="Banner BMN Ambon" class="w-full h-full object-cover object-center">
+          <img src="assets/banner.jpg?v=28" alt="Banner Aset BMN" class="w-full h-full object-cover object-center">
         </div>
         <div class="flex items-center gap-3 mb-5">
-          <img src="assets/icon-192.png?v=27" alt="Logo BMN Ambon" class="w-11 h-11 rounded-2xl shadow-soft shrink-0">
+          <img src="assets/icon-192.png?v=28" alt="Logo Aset BMN" class="w-11 h-11 rounded-2xl shadow-soft shrink-0">
           <div class="min-w-0">
             <h2 class="text-xl font-extrabold tracking-tight text-slate-900">Masuk ke Aplikasi</h2>
-            <p class="text-xs text-slate-500 truncate">BMN Ambon · <span data-brand-subtitle>Inventaris Transfer Masuk BMN di Kejaksaan Negeri Ambon</span></p>
+            <p class="text-xs text-slate-500 truncate">Aset BMN · <span data-brand-subtitle>Inventaris Transfer Masuk BMN</span></p>
           </div>
         </div>
 
@@ -154,10 +154,10 @@
     <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-emerald-900/10">
       <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
         <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 min-w-0 text-left">
-          <img src="assets/icon-192.png?v=27" alt="Logo BMN Ambon" class="w-10 h-10 rounded-2xl shadow-soft shrink-0">
+          <img src="assets/icon-192.png?v=28" alt="Logo Aset BMN" class="w-10 h-10 rounded-2xl shadow-soft shrink-0">
           <span class="min-w-0">
-            <span class="block font-extrabold text-[17px] leading-tight tracking-tight text-slate-900 truncate">BMN Ambon</span>
-            <span id="brandInstansi" class="block text-[11px] text-slate-500 leading-tight truncate">Inventaris Transfer Masuk BMN di Kejaksaan Negeri Ambon</span>
+            <span class="block font-extrabold text-[17px] leading-tight tracking-tight text-slate-900 truncate">Aset BMN</span>
+            <span id="brandInstansi" class="block text-[11px] text-slate-500 leading-tight truncate">Inventaris Transfer Masuk BMN</span>
           </span>
         </button>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -455,9 +455,9 @@
           </div>
           <div class="mt-5 pt-5 border-t border-slate-200">
             <h3 class="font-extrabold text-slate-900">Identitas Aplikasi</h3>
-            <p class="text-xs text-slate-500 mt-0.5 mb-3">Teks di bawah nama <span class="font-semibold">BMN Ambon</span> pada header dan halaman login.</p>
-            <label class="label" for="settingInstansi">Nama Instansi (subjudul)</label>
-            <input id="settingInstansi" type="text" class="field" maxlength="100" placeholder="Inventaris Transfer Masuk BMN di Kejaksaan Negeri Ambon" autocomplete="off">
+            <p class="text-xs text-slate-500 mt-0.5 mb-3">Teks di bawah nama <span class="font-semibold">Aset BMN</span> pada header dan halaman login.</p>
+            <label class="label" for="settingInstansi">Subjudul / Nama Instansi</label>
+            <input id="settingInstansi" type="text" class="field" maxlength="100" placeholder="Inventaris Transfer Masuk BMN" autocomplete="off">
             <div class="flex flex-wrap gap-2 mt-3">
               <button type="button" id="btnSaveInstansi" class="btn btn-primary btn-sm !py-2.5"><i data-lucide="save" class="w-4 h-4"></i> Simpan Nama Instansi</button>
             </div>
@@ -465,10 +465,10 @@
           </div>
           <div class="mt-5 pt-5 border-t border-slate-200">
             <h3 class="font-extrabold text-slate-900">Penanda Tangan Dokumen</h3>
-            <p class="text-xs text-slate-500 mt-0.5 mb-3">Identitas Kepala Kejaksaan Negeri akan mengisi bagian tanda tangan Surat Balasan dan kolom Mengetahui pada BAST.</p>
+            <p class="text-xs text-slate-500 mt-0.5 mb-3">Identitas Kepala Satuan Kerja / Pimpinan akan mengisi bagian tanda tangan Surat Balasan dan kolom Mengetahui pada BAST.</p>
             <div class="grid sm:grid-cols-2 gap-3">
               <div class="sm:col-span-2">
-                <label class="label" for="settingKajariNama">Nama Kepala Kejaksaan Negeri</label>
+                <label class="label" for="settingKajariNama">Nama Pimpinan / Kepala Satker</label>
                 <input id="settingKajariNama" type="text" class="field" maxlength="120" autocomplete="off">
               </div>
               <div>
@@ -534,7 +534,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h2 class="font-extrabold text-slate-900">Data Bidang</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Daftar bidang tujuan distribusi BMN di Kejaksaan Negeri Ambon.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Daftar bidang/unit tujuan distribusi BMN.</p>
             </div>
             <button type="button" id="btnAddBidang" class="btn btn-primary btn-sm !py-2.5"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Bidang</button>
           </div>
@@ -600,7 +600,7 @@
       <div class="flex items-start justify-between gap-3 mb-4">
         <div class="min-w-0">
           <h2 id="modalAddTitle" class="text-lg font-extrabold text-slate-900">Tambah BMN Masuk</h2>
-          <p id="modalAddSubtitle" class="text-xs text-slate-500 mt-0.5">Catat transfer BMN dari Kejagung. Satu bidang tujuan bisa berisi banyak barang.</p>
+          <p id="modalAddSubtitle" class="text-xs text-slate-500 mt-0.5">Catat transfer masuk BMN. Satu bidang tujuan bisa berisi banyak barang.</p>
         </div>
         <button type="button" class="icon-btn -mt-1 -mr-1" data-close-modal="modalAdd" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -658,7 +658,7 @@
 
         <div>
           <label class="label" for="addTembusan">Tembusan <span class="text-slate-400 font-medium">(draf OCR · dapat diedit)</span></label>
-          <textarea id="addTembusan" rows="3" class="field" placeholder="Satu tembusan per baris, contoh: 1. Yth. Kepala Kejaksaan Tinggi Maluku" maxlength="2000"></textarea>
+          <textarea id="addTembusan" rows="3" class="field" placeholder="Satu tembusan per baris, contoh: 1. Yth. Kepala Unit Pengawas" maxlength="2000"></textarea>
           <p class="text-[11px] text-slate-500 mt-1">Akan dimasukkan ke bagian Tembusan pada Surat Balasan. Periksa hasil OCR sebelum membuat surat.</p>
         </div>
 
@@ -985,7 +985,7 @@
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="config.js"></script>
   <script src="ocr.js?v=9"></script>
-  <script src="app.js?v=42"></script>
+  <script src="app.js?v=43"></script>
 
 
 </body>

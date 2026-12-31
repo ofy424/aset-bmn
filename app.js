@@ -1,6 +1,6 @@
 /* ============================================================
-   BMN Ambon - Frontend Application (Vanilla JS, v1)
-   Pengelolaan Barang Milik Negara Masuk — Kejaksaan Negeri Ambon
+   Aset BMN - Frontend Application (Vanilla JS, v1)
+   Inventaris Transfer Masuk BMN
    ============================================================ */
 (function () {
   'use strict';
@@ -8,9 +8,9 @@
   // ------------------------------------------------------------
   // Konstanta
   // ------------------------------------------------------------
-  var APP_NAME = 'BMN Ambon';
-  var DEFAULT_INSTANSI = 'Kejaksaan Negeri Ambon';
-  var DEFAULT_BRAND_SUBTITLE = 'Inventaris Transfer Masuk BMN di Kejaksaan Negeri Ambon';
+  var APP_NAME = 'Aset BMN';
+  var DEFAULT_INSTANSI = 'Inventaris Transfer Masuk BMN';
+  var DEFAULT_BRAND_SUBTITLE = 'Inventaris Transfer Masuk BMN';
   var LS_INSTANSI = 'bmn_kn_ambon_instansi_v1';
   var LS_API_URL = 'bmn_kn_ambon_api_url';
   var SS_SESSION = 'bmn_kn_ambon_session';
@@ -37,7 +37,7 @@
   var IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
   var FILE_TYPES = IMAGE_TYPES.concat(['application/pdf']);
   var SATUAN_LIST = ['Unit', 'Buah', 'Set', 'Lembar', 'Paket', 'Rim', 'Box', 'Eksemplar'];
-  var DEFAULT_SENDER_INSTITUTIONS = ['Kepala Biro Perlengkapan Kejaksaan Agung RI'];
+  var DEFAULT_SENDER_INSTITUTIONS = ['Biro Perlengkapan Pusat'];
 
   var BMN_FIELDS = [
     'ID', 'SuratId', 'TanggalMasuk', 'NamaBarang', 'MerkTipe', 'JumlahBarang', 'Satuan', 'BidangTujuan', 'Status',
@@ -743,7 +743,7 @@
       '<circle cx="120" cy="430" r="120" fill="rgba(245,158,11,.20)"/>' +
       '<rect x="0" y="420" width="800" height="140" fill="rgba(0,0,0,.22)"/>' +
       '<text x="40" y="482" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#ffffff">' + escapeHtml(label) + '</text>' +
-      '<text x="40" y="520" font-family="Arial, sans-serif" font-size="19" fill="rgba(255,255,255,.85)">Demo Foto BMN &#183; BMN Ambon</text>' +
+      '<text x="40" y="520" font-family="Arial, sans-serif" font-size="19" fill="rgba(255,255,255,.85)">Demo Foto BMN &#183; Aset BMN</text>' +
       '</svg>';
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
@@ -752,8 +752,8 @@
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1040" viewBox="0 0 800 1040">' +
       '<rect width="800" height="1040" fill="#f8faf9"/>' +
       '<rect x="0" y="0" width="800" height="150" fill="#292722"/>' +
-      '<text x="50" y="70" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#fde68a">KEJAKSAAN NEGERI AMBON</text>' +
-      '<text x="50" y="108" font-family="Arial, sans-serif" font-size="20" fill="#ffffff">BMN Ambon &#183; Dokumen Demo</text>' +
+      '<text x="50" y="70" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#fde68a">ASET BMN</text>' +
+      '<text x="50" y="108" font-family="Arial, sans-serif" font-size="20" fill="#ffffff">Inventaris Transfer Masuk BMN &#183; Dokumen Demo</text>' +
       '<text x="50" y="230" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#0f172a">' + escapeHtml(title) + '</text>' +
       '<text x="50" y="268" font-family="Arial, sans-serif" font-size="18" fill="#475569">' + escapeHtml(subtitle || '') + '</text>' +
       '<g stroke="#cbd5e1" stroke-width="8" stroke-linecap="round">' +
@@ -803,7 +803,7 @@
       {
         Kode: 'PEMB', NamaBidang: 'Pembinaan', Aktif: true,
         NamaKasi: 'Dr. Hadi Sucipto, S.H., M.H.',
-        NipKasi: '19810929 200604 1 006', NrpKasi: '87687696', PangkatKasi: 'Jaksa Madya'
+        NipKasi: '19810929 200604 1 006', NrpKasi: '87687696', PangkatKasi: 'Pembina Utama Muda'
       },
       { Kode: 'INTL', NamaBidang: 'Intelijen', Aktif: true },
       { Kode: 'PIDUM', NamaBidang: 'Pidana Umum', Aktif: true },
@@ -818,18 +818,18 @@
     ];
 
     var seeds = [
-      { nama: 'Laptop Lenovo ThinkPad T14 Gen 4', jumlah: 2, satuan: 'Unit', bidang: 'INTL', masuk: 2, status: 'Menunggu', surat: 'B-1042/KP.01/2026', ket: 'Transfer BMN dari Kejagung RI', c1: '#292722', c2: '#514a35' },
-      { nama: 'Epson Printer M15140 A3 Monochrome Wi-Fi Duplex All-In-One', jumlah: 3, satuan: 'Unit', bidang: 'PIDUM', masuk: 4, status: 'Menunggu', surat: 'B-1018/KP.01/2026', ket: 'Transfer BMN dari Kejagung RI', c1: '#1e3a8a', c2: '#2563eb' },
-      { nama: 'Kursi Kerja Ergonomis Mesh', jumlah: 12, satuan: 'Unit', bidang: 'PEMB', masuk: 6, status: 'Terkirim', kirim: 3, surat: 'B-0995/KP.01/2026', ket: 'Transfer BMN dari Kejagung RI', c1: '#78350f', c2: '#b45309' },
-      { nama: 'Lemari Arsip Besi 4 Pintu', jumlah: 4, satuan: 'Unit', bidang: 'DATUN', masuk: 9, status: 'Terkirim', kirim: 5, surat: 'B-0977/KP.01/2026', ket: 'Transfer BMN dari Kejagung RI', c1: '#334155', c2: '#64748b' },
-      { nama: 'Meja Rapat Kayu Jati 12 Seater', jumlah: 1, satuan: 'Unit', bidang: 'PIDSUS', masuk: 12, status: 'Menunggu', surat: 'B-0950/KP.01/2026', ket: 'Transfer BMN dari Kejagung RI', c1: '#7c2d12', c2: '#c2410c' },
-      { nama: 'AC Split 2 PK Daikin Inverter', jumlah: 5, satuan: 'Unit', bidang: 'PAPBB', masuk: 15, status: 'Terkirim', kirim: 10, surat: 'B-0931/KP.01/2026', ket: 'Transfer BMN dari Kejagung RI', c1: '#0e7490', c2: '#06b6d4' },
-      { nama: 'Proyektor Epson EB-X51', jumlah: 2, satuan: 'Unit', bidang: 'PAPBB', masuk: 18, status: 'Terkirim', kirim: 14, surat: 'B-0908/KP.01/2026', ket: 'Transfer BMN dari Kejagung RI', c1: '#4c1d95', c2: '#7c3aed' },
-      { nama: 'Scanner Fujitsu fi-8170', jumlah: 1, satuan: 'Unit', bidang: 'PIDUM', masuk: 22, status: 'Menunggu', surat: 'B-0887/KP.01/2026', ket: 'Transfer BMN dari Kejagung RI', c1: '#292722', c2: '#716849' },
-      { nama: 'Lemari Brankas Tahan Api 2 Pintu', jumlah: 2, satuan: 'Unit', bidang: 'PAPBB', masuk: 27, status: 'Menunggu', surat: 'B-0852/KP.01/2026', ket: 'Transfer BMN dari Kejagung RI', c1: '#374151', c2: '#6b7280' },
-      { nama: 'UPS APC Smart 1500VA', jumlah: 6, satuan: 'Unit', bidang: 'INTL', masuk: 33, status: 'Terkirim', kirim: 29, surat: 'B-0811/KP.01/2026', ket: 'Transfer BMN dari Kejagung RI', c1: '#155e75', c2: '#0284c7' },
-      { nama: 'CPU Desktop Dell OptiPlex 7010', jumlah: 8, satuan: 'Unit', bidang: 'PEMB', masuk: 41, status: 'Terkirim', kirim: 36, surat: 'B-0764/KP.01/2026', ket: 'Transfer BMN dari Kejagung RI', c1: '#1f2937', c2: '#4b5563' },
-      { nama: 'Whiteboard Kaca Interaktif 86 inci', jumlah: 1, satuan: 'Unit', bidang: 'DATUN', masuk: 55, status: 'Menunggu', surat: 'B-0702/KP.01/2026', ket: 'Transfer BMN dari Kejagung RI', c1: '#065f46', c2: '#10b981' }
+      { nama: 'Laptop Lenovo ThinkPad T14 Gen 4', jumlah: 2, satuan: 'Unit', bidang: 'INTL', masuk: 2, status: 'Menunggu', surat: 'B-1042/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#292722', c2: '#514a35' },
+      { nama: 'Epson Printer M15140 A3 Monochrome Wi-Fi Duplex All-In-One', jumlah: 3, satuan: 'Unit', bidang: 'PIDUM', masuk: 4, status: 'Menunggu', surat: 'B-1018/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#1e3a8a', c2: '#2563eb' },
+      { nama: 'Kursi Kerja Ergonomis Mesh', jumlah: 12, satuan: 'Unit', bidang: 'PEMB', masuk: 6, status: 'Terkirim', kirim: 3, surat: 'B-0995/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#78350f', c2: '#b45309' },
+      { nama: 'Lemari Arsip Besi 4 Pintu', jumlah: 4, satuan: 'Unit', bidang: 'DATUN', masuk: 9, status: 'Terkirim', kirim: 5, surat: 'B-0977/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#334155', c2: '#64748b' },
+      { nama: 'Meja Rapat Kayu Jati 12 Seater', jumlah: 1, satuan: 'Unit', bidang: 'PIDSUS', masuk: 12, status: 'Menunggu', surat: 'B-0950/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#7c2d12', c2: '#c2410c' },
+      { nama: 'AC Split 2 PK Daikin Inverter', jumlah: 5, satuan: 'Unit', bidang: 'PAPBB', masuk: 15, status: 'Terkirim', kirim: 10, surat: 'B-0931/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#0e7490', c2: '#06b6d4' },
+      { nama: 'Proyektor Epson EB-X51', jumlah: 2, satuan: 'Unit', bidang: 'PAPBB', masuk: 18, status: 'Terkirim', kirim: 14, surat: 'B-0908/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#4c1d95', c2: '#7c3aed' },
+      { nama: 'Scanner Fujitsu fi-8170', jumlah: 1, satuan: 'Unit', bidang: 'PIDUM', masuk: 22, status: 'Menunggu', surat: 'B-0887/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#292722', c2: '#716849' },
+      { nama: 'Lemari Brankas Tahan Api 2 Pintu', jumlah: 2, satuan: 'Unit', bidang: 'PAPBB', masuk: 27, status: 'Menunggu', surat: 'B-0852/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#374151', c2: '#6b7280' },
+      { nama: 'UPS APC Smart 1500VA', jumlah: 6, satuan: 'Unit', bidang: 'INTL', masuk: 33, status: 'Terkirim', kirim: 29, surat: 'B-0811/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#155e75', c2: '#0284c7' },
+      { nama: 'CPU Desktop Dell OptiPlex 7010', jumlah: 8, satuan: 'Unit', bidang: 'PEMB', masuk: 41, status: 'Terkirim', kirim: 36, surat: 'B-0764/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#1f2937', c2: '#4b5563' },
+      { nama: 'Whiteboard Kaca Interaktif 86 inci', jumlah: 1, satuan: 'Unit', bidang: 'DATUN', masuk: 55, status: 'Menunggu', surat: 'B-0702/KP.01/2026', ket: 'Transfer BMN dari Unit Pusat', c1: '#065f46', c2: '#10b981' }
     ];
 
     var items = seeds.map(function (s, idx) {
@@ -854,7 +854,7 @@
         Status: s.status,
         NomorSuratMasuk: s.surat,
         TanggalSurat: dateAgo(s.masuk + 1),
-        Perihal: 'Penyerahan Barang Milik Negara dari Kejagung RI',
+        Perihal: 'Penyerahan Barang Milik Negara dari Unit Pusat',
         KeteranganMasuk: s.ket,
         FotoBMNUrl: foto.url,
         FotoBMNId: foto.id,
@@ -1383,7 +1383,7 @@
         }
         var draftSettings = db.settings || {};
         if (!draftSettings.KAJARI_NAMA || !draftSettings.KAJARI_NIP || !draftSettings.KAJARI_PANGKAT) {
-          throw makeErr('Lengkapi nama, NIP, dan pangkat Kepala Kejaksaan Negeri pada Pengaturan sebelum membuat BAST.', 'VALIDATION');
+          throw makeErr('Lengkapi nama, NIP, dan pangkat Pimpinan pada Pengaturan sebelum membuat BAST.', 'VALIDATION');
         }
         var draftPihakPertama = findBidang(draftSettings.PIHAK_PERTAMA_BIDANG);
         if (!draftPihakPertama || !draftPihakPertama.NamaKasi || !draftPihakPertama.NipKasi ||
@@ -1490,7 +1490,7 @@
         assigns.forEach(function (a) { if (bidangList.indexOf(a.bidang) === -1) bidangList.push(a.bidang); });
         var demoSettings = db.settings || {};
         if (!demoSettings.KAJARI_NAMA || !demoSettings.KAJARI_NIP || !demoSettings.KAJARI_PANGKAT) {
-          throw makeErr('Lengkapi nama, NIP, dan pangkat Kepala Kejaksaan Negeri pada Pengaturan sebelum membuat BAST.', 'VALIDATION');
+          throw makeErr('Lengkapi nama, NIP, dan pangkat Pimpinan pada Pengaturan sebelum membuat BAST.', 'VALIDATION');
         }
         var demoPihakPertama = findBidang(demoSettings.PIHAK_PERTAMA_BIDANG);
         if (!demoPihakPertama || !demoPihakPertama.NamaKasi || !demoPihakPertama.NipKasi ||
@@ -1614,7 +1614,7 @@
         if (!replySender) throw makeErr('Satker pengirim wajib diperiksa dan diisi.', 'VALIDATION');
         var replySettings = db.settings || {};
         if (!replySettings.KAJARI_NAMA || !replySettings.KAJARI_NIP || !replySettings.KAJARI_PANGKAT) {
-          throw makeErr('Lengkapi nama, NIP, dan pangkat Kepala Kejaksaan Negeri pada Pengaturan sebelum membuat Surat Balasan.', 'VALIDATION');
+          throw makeErr('Lengkapi nama, NIP, dan pangkat Pimpinan pada Pengaturan sebelum membuat Surat Balasan.', 'VALIDATION');
         }
         if (!replyRows[0].Perihal || !replyRows[0].NomorSuratMasuk || !replyRows[0].TanggalSurat) {
           throw makeErr('Perihal, nomor, dan tanggal Surat Masuk wajib dilengkapi.', 'VALIDATION');
@@ -3958,7 +3958,7 @@
     $('#modalAddTitle').textContent = editMode ? 'Edit BMN Masuk' : 'Tambah BMN Masuk';
     $('#modalAddSubtitle').textContent = editMode
       ? 'Perbarui data BMN masuk. Foto baru akan ditambahkan ke galeri; surat masuk baru mengganti lampiran.'
-      : 'Catat transfer BMN dari Kejagung. Satu bidang tujuan bisa berisi banyak barang.';
+      : 'Catat transfer masuk BMN. Satu bidang tujuan bisa berisi banyak barang.';
     $('#addTanggalMasuk').value = editMode ? String(item.TanggalMasuk || '').slice(0, 10) : draftValue('addTanggalMasuk', todayISO());
     $('#addTanggalSurat').value = editMode ? String(item.TanggalSurat || '').slice(0, 10) : draftValue('addTanggalSurat', '');
     $('#addNomorSurat').value = editMode ? (item.NomorSuratMasuk || '') : draftValue('addNomorSurat', '');
@@ -5291,7 +5291,7 @@
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, wsInfo, 'Info Laporan');
     XLSX.utils.book_append_sheet(wb, ws, 'BMN Masuk');
-    var filename = 'BMN-KN-Ambon-Laporan-' + slugify(laporanLabel()) + '-' + stampFile() + '.xlsx';
+    var filename = 'Aset-BMN-Laporan-' + slugify(laporanLabel()) + '-' + stampFile() + '.xlsx';
     XLSX.writeFile(wb, filename);
     toast('Laporan Excel berhasil diunduh (' + list.length + ' baris).', 'success');
   }
@@ -5323,10 +5323,10 @@
     }).join('');
     $('#printArea').innerHTML =
       '<div class="print-kop">' +
-        '<img src="assets/logo-kejaksaan.png" alt="Logo Kejaksaan Republik Indonesia">' +
+        '<img src="assets/icon-192.png?v=28" alt="Logo Aset BMN">' +
         '<div class="print-kop-text">' +
-          '<h1>KEJAKSAAN REPUBLIK INDONESIA</h1>' +
-          '<h2>KEJAKSAAN NEGERI AMBON</h2>' +
+          '<h1>' + escapeHtml(APP_NAME.toUpperCase()) + '</h1>' +
+          '<h2>' + escapeHtml(String(state.instansi || DEFAULT_INSTANSI).toUpperCase()) + '</h2>' +
           '<p>' + escapeHtml(APP_NAME) + ' - Pengelolaan Barang Milik Negara Masuk</p>' +
         '</div>' +
       '</div>' +
@@ -5402,10 +5402,10 @@
       }).join('');
       return '<section class="print-dept-report">' +
         '<div class="print-kop">' +
-          '<img src="assets/logo-kejaksaan.png" alt="Logo Kejaksaan Republik Indonesia">' +
+          '<img src="assets/icon-192.png?v=28" alt="Logo Aset BMN">' +
           '<div class="print-kop-text">' +
-            '<h1>KEJAKSAAN REPUBLIK INDONESIA</h1>' +
-            '<h2>KEJAKSAAN NEGERI AMBON</h2>' +
+            '<h1>' + escapeHtml(APP_NAME.toUpperCase()) + '</h1>' +
+            '<h2>' + escapeHtml(String(state.instansi || DEFAULT_INSTANSI).toUpperCase()) + '</h2>' +
             '<p>' + escapeHtml(APP_NAME) + ' - Pengelolaan Barang Milik Negara Masuk</p>' +
           '</div>' +
         '</div>' +
@@ -5657,7 +5657,7 @@
     };
     var status = $('#kajariStatus');
     if (!values.KAJARI_NAMA || !values.KAJARI_NIP || !values.KAJARI_PANGKAT) {
-      setStatusBox(status, 'error', 'Nama, NIP, dan pangkat Kepala Kejaksaan Negeri wajib dilengkapi.');
+      setStatusBox(status, 'error', 'Nama, NIP, dan pangkat Pimpinan wajib dilengkapi.');
       return;
     }
 
@@ -5672,7 +5672,7 @@
         state.settings[key] = savedSettings[key] !== undefined ? savedSettings[key] : values[key];
       });
       setStatusBox(status, 'success', 'Identitas penanda tangan berhasil disimpan.');
-      toast('Identitas Kepala Kejaksaan Negeri disimpan.', 'success');
+      toast('Identitas Pimpinan disimpan.', 'success');
     } catch (err) {
       setStatusBox(status, 'error', (err && err.message) ? err.message : 'Gagal menyimpan identitas.');
     } finally {

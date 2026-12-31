@@ -1,5 +1,5 @@
 /*
- * BMN Ambon - Contoh Konfigurasi Server
+ * Aset BMN - Contoh Konfigurasi Server
  * --------------------------------------------------------------------------
  * Salin file ini menjadi config.js lalu isi APPS_SCRIPT_URL dengan URL Web App
  * Google Apps Script (/exec) Anda untuk mode produksi.
